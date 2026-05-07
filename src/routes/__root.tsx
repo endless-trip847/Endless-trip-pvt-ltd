@@ -9,6 +9,9 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -72,14 +75,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Endless Trips — Bespoke Holidays from India to 75+ Countries" },
+      { name: "description", content: "Handcrafted international and domestic holiday packages from India. 20+ years of expertise across Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland and more." },
+      { name: "author", content: "Endless Trips Pvt. Ltd." },
+      { name: "keywords", content: "India travel agency, international tour packages India, Kashmir tour, Ladakh package, Dubai Bali honeymoon, Switzerland tour from India, Endless Trips" },
+      { property: "og:title", content: "Endless Trips — Bespoke Holidays from India" },
+      { property: "og:description", content: "Crafting unforgettable journeys for Indian travellers across 75+ countries since 2011." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { property: "og:locale", content: "en_IN" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
@@ -113,7 +117,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <div className="flex min-h-screen flex-col">
+        <SiteHeader />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </div>
+      <Toaster />
     </QueryClientProvider>
   );
 }
