@@ -14,8 +14,8 @@ export const Route = createFileRoute("/destinations")({
 
 function DestinationsPage() {
   const { destinations } = Route.useLoaderData();
-  const india = destinations.filter((d) => d.region === "domestic");
-  const world = destinations.filter((d) => d.region === "international");
+  const india = destinations.filter((d: any) => d.region === "domestic");
+  const world = destinations.filter((d: any) => d.region === "international");
   return (
     <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
       <p className="eyebrow">An Atlas</p>
@@ -36,7 +36,7 @@ function Group({ title, items }: { title: string; items: { destination: string; 
         <span className="eyebrow">{items.length} destinations</span>
       </div>
       <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
-        {items.map((d) => (
+        {items.map((d: any) => (
           <Link key={d.destination} to="/packages" className="group">
             <div className="aspect-[3/4] overflow-hidden bg-muted">
               <img src={d.hero_image} alt={d.destination} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />

@@ -90,7 +90,7 @@ function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p, i) => <PackageCard key={p.id} p={p} index={i} />)}
+          {featured.map((p: any, i: number) => <PackageCard key={p.id} p={p} index={i} />)}
         </div>
       </section>
 
@@ -126,7 +126,7 @@ function HomePage() {
           <Link to="/journal" className="text-sm uppercase tracking-widest underline-offset-4 hover:underline">All entries →</Link>
         </div>
         <div className="grid gap-12 md:grid-cols-3">
-          {posts.map((p) => (
+          {posts.map((p: any) => (
             <Link key={p.id} to="/journal/$slug" params={{ slug: p.slug }} className="group">
               <div className="aspect-[4/3] overflow-hidden bg-muted">
                 <img src={p.hero_image ?? ""} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />

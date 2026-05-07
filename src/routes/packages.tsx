@@ -58,7 +58,7 @@ function PackagesPage() {
       </div>
 
       <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-        {packages.map((p, i) => <PackageCard key={p.id} p={p} index={i} />)}
+        {packages.map((p: any, i: number) => <PackageCard key={p.id} p={p} index={i} />)}
       </div>
     </div>
   );
