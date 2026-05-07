@@ -14,7 +14,138 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      blog_posts: {
+        Row: {
+          author: string | null
+          body: string | null
+          excerpt: string | null
+          hero_image: string | null
+          id: string
+          published_at: string | null
+          slug: string
+          title: string
+        }
+        Insert: {
+          author?: string | null
+          body?: string | null
+          excerpt?: string | null
+          hero_image?: string | null
+          id?: string
+          published_at?: string | null
+          slug: string
+          title: string
+        }
+        Update: {
+          author?: string | null
+          body?: string | null
+          excerpt?: string | null
+          hero_image?: string | null
+          id?: string
+          published_at?: string | null
+          slug?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      inquiries: {
+        Row: {
+          budget: string | null
+          created_at: string | null
+          destination: string | null
+          email: string
+          id: string
+          message: string | null
+          name: string
+          phone: string | null
+          travel_date: string | null
+          travelers: number | null
+        }
+        Insert: {
+          budget?: string | null
+          created_at?: string | null
+          destination?: string | null
+          email: string
+          id?: string
+          message?: string | null
+          name: string
+          phone?: string | null
+          travel_date?: string | null
+          travelers?: number | null
+        }
+        Update: {
+          budget?: string | null
+          created_at?: string | null
+          destination?: string | null
+          email?: string
+          id?: string
+          message?: string | null
+          name?: string
+          phone?: string | null
+          travel_date?: string | null
+          travelers?: number | null
+        }
+        Relationships: []
+      }
+      packages: {
+        Row: {
+          bestseller: boolean | null
+          category: string | null
+          created_at: string | null
+          days: number
+          destination: string
+          featured: boolean | null
+          hero_image: string
+          highlights: string[] | null
+          id: string
+          itinerary: Json | null
+          nights: number
+          price: number
+          rating: number | null
+          region: string
+          slug: string
+          summary: string | null
+          title: string
+        }
+        Insert: {
+          bestseller?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          days: number
+          destination: string
+          featured?: boolean | null
+          hero_image: string
+          highlights?: string[] | null
+          id?: string
+          itinerary?: Json | null
+          nights: number
+          price: number
+          rating?: number | null
+          region?: string
+          slug: string
+          summary?: string | null
+          title: string
+        }
+        Update: {
+          bestseller?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          days?: number
+          destination?: string
+          featured?: boolean | null
+          hero_image?: string
+          highlights?: string[] | null
+          id?: string
+          itinerary?: Json | null
+          nights?: number
+          price?: number
+          rating?: number | null
+          region?: string
+          slug?: string
+          summary?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
