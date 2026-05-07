@@ -48,7 +48,7 @@ function PostPage() {
       )}
       <div className="mx-auto max-w-2xl px-6 py-20">
         <div className="space-y-6 font-display text-xl leading-relaxed text-foreground/85">
-          {(post.body ?? "").split(/\n+/).map((para, i) => (
+          {(post.body ?? "").split(/\n+/).map((para: string, i: number) => (
             <p key={i} dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") }} />
           ))}
         </div>
