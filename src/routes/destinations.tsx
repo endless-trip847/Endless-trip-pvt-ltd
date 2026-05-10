@@ -18,10 +18,14 @@ function DestinationsPage() {
   const world = destinations.filter((d: any) => d.region === "international");
   return (
     <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
-      <p className="eyebrow">An Atlas</p>
-      <h1 className="mt-3 font-display text-6xl leading-[0.95] tracking-tight md:text-8xl">
-        Where would you like<br /><em className="text-terracotta">to disappear?</em>
+      <span className="eyebrow">An Atlas of Wonders</span>
+      <div className="mt-3 gold-rule" />
+      <h1 className="mt-5 font-display text-5xl font-semibold leading-[0.95] tracking-tight text-royal-deep md:text-7xl text-balance">
+        Where would you like<br /><em className="text-gradient-gold not-italic">to escape next?</em>
       </h1>
+      <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+        From Himalayan retreats to European castles — every destination, lovingly curated for Indian travellers.
+      </p>
       <Group title="Within India" items={india} />
       <Group title="Across the world" items={world} />
     </div>
@@ -37,12 +41,15 @@ function Group({ title, items }: { title: string; items: { destination: string; 
       </div>
       <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
         {items.map((d: any) => (
-          <Link key={d.destination} to="/packages" className="group">
-            <div className="aspect-[3/4] overflow-hidden bg-muted">
-              <img src={d.hero_image} alt={d.destination} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <Link key={d.destination} to="/packages" className="group block overflow-hidden rounded-2xl shadow-luxe">
+            <div className="relative aspect-[3/4] overflow-hidden bg-muted">
+              <img src={d.hero_image} alt={d.destination} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-royal-deep/85 via-royal-deep/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 text-ivory">
+                <h3 className="font-display text-2xl font-semibold drop-shadow">{d.destination}</h3>
+                <p className="text-xs text-gold">{d.count} itinerar{d.count > 1 ? "ies" : "y"} · from ₹{d.from.toLocaleString("en-IN")}</p>
+              </div>
             </div>
-            <h3 className="mt-3 font-display text-xl">{d.destination}</h3>
-            <p className="text-sm text-muted-foreground">{d.count} itinerar{d.count > 1 ? "ies" : "y"} · from ₹{d.from.toLocaleString("en-IN")}</p>
           </Link>
         ))}
       </div>
