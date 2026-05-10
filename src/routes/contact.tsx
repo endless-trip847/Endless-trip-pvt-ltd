@@ -2,7 +2,7 @@ import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { useServerFn } from "@tanstack/react-start";
-import { submitInquiry } from "@/server/site.functions";
+import { submitInquiry } from "@/lib/site.functions";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({

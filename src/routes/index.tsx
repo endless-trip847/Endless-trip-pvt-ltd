@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImg from "@/assets/hero-himalaya.jpg";
-import { listPackages, listPosts } from "@/server/site.functions";
+import { listPackages, listPosts } from "@/lib/site.functions";
 import { PackageCard } from "@/components/site/PackageCard";
 
 export const Route = createFileRoute("/")({

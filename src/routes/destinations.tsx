@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { listDestinations } from "@/server/site.functions";
+import { listDestinations } from "@/lib/site.functions";
 
 export const Route = createFileRoute("/destinations")({
   head: () => ({

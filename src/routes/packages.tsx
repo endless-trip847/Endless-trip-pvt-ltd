@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
-import { listPackages } from "@/server/site.functions";
+import { listPackages } from "@/lib/site.functions";
 import { PackageCard } from "@/components/site/PackageCard";
 
 const searchSchema = z.object({
