@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getPost } from "@/server/site.functions";
+import { getPost } from "@/lib/site.functions";
 
 export const Route = createFileRoute("/journal/$slug")({
   loader: async ({ params }) => {

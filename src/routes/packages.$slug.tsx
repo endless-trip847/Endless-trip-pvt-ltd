@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getPackage } from "@/server/site.functions";
+import { getPackage } from "@/lib/site.functions";
 
 export const Route = createFileRoute("/packages/$slug")({
   loader: async ({ params }) => {
