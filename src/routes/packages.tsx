@@ -33,28 +33,29 @@ function PackagesPage() {
   ] as const;
   return (
     <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-24">
-      <p className="eyebrow">The Atlas</p>
-      <h1 className="mt-4 max-w-4xl font-display text-6xl leading-[0.95] tracking-tight md:text-8xl text-balance">
-        Forty-five ways to wander.
+      <span className="eyebrow">All Holiday Packages</span>
+      <div className="mt-3 gold-rule" />
+      <h1 className="mt-5 max-w-4xl font-display text-5xl font-semibold leading-[0.95] tracking-tight text-royal-deep md:text-7xl text-balance">
+        Find your <em className="text-gradient-gold not-italic">perfect</em> getaway.
       </h1>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-        Each itinerary is a starting point — every detail can be reshaped to your taste, pace and budget.
+        45+ all-inclusive packages — hotels, flights, sightseeing, transfers and Indian meals included. Every detail customizable.
       </p>
 
-      <div className="mt-12 flex flex-wrap items-center gap-2 border-b border-border pb-2">
+      <div className="mt-10 flex flex-wrap items-center gap-2 rounded-full bg-white p-1.5 shadow-soft md:w-fit">
         {tabs.map((t) => (
           <Link
             key={t.v}
             to="/packages"
             search={{ region: t.v }}
-            className={`rounded-full px-5 py-2 text-sm transition ${
-              region === t.v ? "bg-ink text-cream" : "text-foreground/70 hover:text-foreground"
+            className={`rounded-full px-6 py-2.5 text-sm font-semibold transition ${
+              region === t.v ? "bg-gradient-royal text-ivory shadow-soft" : "text-foreground/70 hover:text-royal"
             }`}
           >
             {t.l}
           </Link>
         ))}
-        <span className="ml-auto eyebrow">{packages.length} itineraries</span>
+        <span className="ml-auto px-3 text-[11px] font-semibold uppercase tracking-widest text-gold">{packages.length} itineraries</span>
       </div>
 
       <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
