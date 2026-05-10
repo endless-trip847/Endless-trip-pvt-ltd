@@ -79,11 +79,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Handcrafted international and domestic holiday packages from India. 20+ years of expertise across Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland and more." },
       { name: "author", content: "Endless Trips Pvt. Ltd." },
       { name: "keywords", content: "India travel agency, international tour packages India, Kashmir tour, Ladakh package, Dubai Bali honeymoon, Switzerland tour from India, Endless Trips" },
-      { property: "og:title", content: "Endless Trips — Bespoke Holidays from India" },
-      { property: "og:description", content: "Crafting unforgettable journeys for Indian travellers across 75+ countries since 2011." },
+      { property: "og:title", content: "Endless Trips — Bespoke Holidays from India to 75+ Countries" },
+      { property: "og:description", content: "Handcrafted international and domestic holiday packages from India. 20+ years of expertise across Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland and more." },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Endless Trips — Bespoke Holidays from India to 75+ Countries" },
+      { name: "twitter:description", content: "Handcrafted international and domestic holiday packages from India. 20+ years of expertise across Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland and more." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/38521d81-bfb5-4586-ae79-38e09cdad59c/id-preview-e2bcebea--a115d8f0-c35e-4c7c-9661-699f334e02f2.lovable.app-1778385358419.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/38521d81-bfb5-4586-ae79-38e09cdad59c/id-preview-e2bcebea--a115d8f0-c35e-4c7c-9661-699f334e02f2.lovable.app-1778385358419.png" },
     ],
     links: [
       {
