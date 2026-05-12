@@ -9,12 +9,12 @@
    Royal Indigo · Imperial Gold · Saffron · Ivory
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap');
 
 @theme inline {
-  --font-display: "Playfair Display", "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -54,54 +54,73 @@
   --color-saffron: var(--saffron);
   --color-marigold: var(--marigold);
   --color-ivory: var(--ivory);
+  --color-rausch: var(--rausch);
+  --color-rausch-deep: var(--rausch-deep);
+  --color-rausch-soft: var(--rausch-soft);
+  --color-babu: var(--babu);
+  --color-arches: var(--arches);
+  --color-foggy: var(--foggy);
+  --color-beach: var(--beach);
 }
 
 :root {
-  /* Indian luxury palette */
-  --royal-deep: oklch(0.22 0.13 270);   /* deep midnight indigo */
-  --royal: oklch(0.32 0.16 268);        /* royal blue / sapphire */
-  --gold: oklch(0.78 0.155 82);         /* imperial gold */
-  --gold-light: oklch(0.88 0.12 88);    /* champagne */
-  --saffron: oklch(0.72 0.18 55);       /* saffron */
-  --marigold: oklch(0.78 0.18 70);      /* marigold */
-  --ivory: oklch(0.985 0.008 85);
-  --cream: oklch(0.97 0.014 85);
-  --sand: oklch(0.93 0.025 80);
-  --ink: oklch(0.18 0.04 270);          /* near black with indigo tint */
-  --ochre: var(--gold);
-  --terracotta: oklch(0.55 0.16 38);
-  --forest: oklch(0.32 0.05 155);
+  /* Airbnb-inspired palette — Rausch coral, warm neutrals, deep ink */
+  --rausch: oklch(0.64 0.22 18);          /* Airbnb signature coral red */
+  --rausch-deep: oklch(0.55 0.23 20);     /* hover/darker coral */
+  --rausch-soft: oklch(0.92 0.06 18);     /* coral tint */
+  --babu: oklch(0.55 0.09 195);           /* teal accent */
+  --arches: oklch(0.78 0.16 60);          /* warm amber accent */
+  --hof: oklch(0.22 0 0);                 /* near-black ink #222 */
+  --foggy: oklch(0.55 0 0);               /* mid grey */
+  --beach: oklch(0.97 0.005 80);          /* off-white #F7F7F7 */
+  --sand-soft: oklch(0.93 0.008 80);      /* divider grey */
+  --pure: #ffffff;
 
-  --background: var(--ivory);
-  --foreground: var(--ink);
+  /* Backwards-compatible aliases (existing components use these names) */
+  --royal-deep: var(--hof);
+  --royal: var(--rausch);
+  --gold: var(--rausch);
+  --gold-light: var(--rausch-soft);
+  --saffron: var(--rausch);
+  --marigold: var(--arches);
+  --ivory: var(--pure);
+  --cream: var(--beach);
+  --sand: var(--sand-soft);
+  --ink: var(--hof);
+  --ochre: var(--arches);
+  --terracotta: var(--rausch-deep);
+  --forest: var(--babu);
+
+  --background: var(--pure);
+  --foreground: var(--hof);
   --card: #ffffff;
-  --card-foreground: var(--ink);
+  --card-foreground: var(--hof);
   --popover: #ffffff;
-  --popover-foreground: var(--ink);
-  --primary: var(--royal);
-  --primary-foreground: var(--ivory);
-  --secondary: var(--sand);
-  --secondary-foreground: var(--ink);
-  --muted: oklch(0.95 0.012 80);
-  --muted-foreground: oklch(0.45 0.025 270);
-  --accent: var(--gold);
-  --accent-foreground: var(--royal-deep);
+  --popover-foreground: var(--hof);
+  --primary: var(--rausch);
+  --primary-foreground: #ffffff;
+  --secondary: var(--beach);
+  --secondary-foreground: var(--hof);
+  --muted: var(--beach);
+  --muted-foreground: var(--foggy);
+  --accent: var(--rausch-soft);
+  --accent-foreground: var(--rausch-deep);
   --destructive: oklch(0.55 0.2 25);
-  --destructive-foreground: var(--ivory);
-  --border: oklch(0.9 0.018 85);
-  --input: oklch(0.92 0.014 80);
-  --ring: var(--gold);
-  --radius: 12px;
+  --destructive-foreground: #ffffff;
+  --border: oklch(0.91 0.003 80);
+  --input: oklch(0.93 0.003 80);
+  --ring: var(--rausch);
+  --radius: 14px;
 
-  /* Premium gradients & shadows */
-  --gradient-royal: linear-gradient(135deg, oklch(0.22 0.13 270) 0%, oklch(0.32 0.16 268) 60%, oklch(0.42 0.17 295) 100%);
-  --gradient-gold: linear-gradient(135deg, oklch(0.88 0.12 88) 0%, oklch(0.78 0.16 78) 50%, oklch(0.65 0.16 60) 100%);
-  --gradient-saffron: linear-gradient(135deg, oklch(0.78 0.18 70) 0%, oklch(0.7 0.2 50) 50%, oklch(0.55 0.2 30) 100%);
-  --gradient-hero: linear-gradient(180deg, transparent 0%, oklch(0.18 0.04 270 / 0.2) 50%, oklch(0.18 0.04 270 / 0.85) 100%);
+  /* Airbnb-style gradients & shadows */
+  --gradient-royal: linear-gradient(135deg, oklch(0.64 0.22 18) 0%, oklch(0.55 0.24 8) 60%, oklch(0.45 0.22 350) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.7 0.22 22) 0%, oklch(0.6 0.24 12) 100%);
+  --gradient-saffron: linear-gradient(135deg, oklch(0.7 0.22 22) 0%, oklch(0.55 0.24 8) 100%);
+  --gradient-hero: linear-gradient(180deg, transparent 0%, oklch(0.22 0 0 / 0.15) 50%, oklch(0.22 0 0 / 0.75) 100%);
 
-  --shadow-soft: 0 4px 14px -4px oklch(0.22 0.13 270 / 0.15);
-  --shadow-luxe: 0 18px 40px -18px oklch(0.22 0.13 270 / 0.35), 0 4px 12px -6px oklch(0.18 0.04 270 / 0.18);
-  --shadow-gold: 0 12px 32px -12px oklch(0.7 0.16 70 / 0.55);
+  --shadow-soft: 0 1px 2px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-luxe: 0 6px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-gold: 0 8px 28px -8px oklch(0.64 0.22 18 / 0.45);
 }
 
 @layer base {
@@ -111,15 +130,14 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
   }
   h1,h2,h3,h4,h5 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     color: var(--color-ink);
   }
-  ::selection { background: var(--color-gold); color: var(--color-royal-deep); }
+  ::selection { background: var(--color-gold); color: #ffffff; }
 }
 
 @layer utilities {
@@ -161,39 +179,34 @@
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 11px;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-gold);
   }
 
   .gold-rule {
-    height: 2px;
-    width: 56px;
-    background: var(--gradient-gold);
+    height: 3px;
+    width: 40px;
+    background: var(--color-gold);
     border-radius: 2px;
   }
 
-  .hairline { height: 1px; background: var(--color-ink); opacity: .85; }
+  .hairline { height: 1px; background: var(--color-border); }
 
   .marquee { animation: marquee 50s linear infinite; }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  .reveal { animation: reveal 1.1s cubic-bezier(.2,.7,.1,1) both; }
+  .reveal { animation: reveal 1s cubic-bezier(.2,.7,.1,1) both; }
   @keyframes reveal {
-    from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
-    to   { opacity: 1; transform: none; filter: none; }
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
   }
 
-  .shine {
-    position: relative; overflow: hidden;
-  }
+  .shine { position: relative; overflow: hidden; }
   .shine::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);
     transform: translateX(-100%);
     transition: transform .9s ease;
   }
@@ -201,13 +214,12 @@
 
   .luxe-card {
     background: var(--color-card);
-    border-radius: 18px;
-    box-shadow: var(--shadow-luxe);
+    border-radius: 16px;
     overflow: hidden;
-    transition: transform .5s cubic-bezier(.2,.7,.1,1), box-shadow .5s ease;
+    transition: transform .3s ease, box-shadow .3s ease;
   }
   .luxe-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 28px 50px -20px oklch(0.22 0.13 270 / 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
   }
 }
