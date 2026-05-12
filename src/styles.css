@@ -54,6 +54,13 @@
   --color-saffron: var(--saffron);
   --color-marigold: var(--marigold);
   --color-ivory: var(--ivory);
+  --color-rausch: var(--rausch);
+  --color-rausch-deep: var(--rausch-deep);
+  --color-rausch-soft: var(--rausch-soft);
+  --color-babu: var(--babu);
+  --color-arches: var(--arches);
+  --color-foggy: var(--foggy);
+  --color-beach: var(--beach);
 }
 
 :root {
