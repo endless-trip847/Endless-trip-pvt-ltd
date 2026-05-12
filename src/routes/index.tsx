@@ -2,21 +2,33 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImg from "@/assets/hero-india-luxury.jpg";
 import { listPackages, listPosts } from "@/lib/site.functions";
 import { PackageCard } from "@/components/site/PackageCard";
-import { Search, Calendar, Users, MapPin, Plane, Heart, Sparkles, ShieldCheck, BadgeIndianRupee, Headphones } from "lucide-react";
+import { Search, MapPin, Calendar, Users, Mountain, Palmtree, Building2, Snowflake, Heart, Tent, Plane, Waves, Sun, Star, ShieldCheck, Headphones, BadgeIndianRupee } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Endless Trips — Luxury Holiday Packages from India | Honeymoon, Family & Group Tours" },
-      { name: "description", content: "India's most-loved travel atelier. Bespoke holiday packages to Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland & 75+ countries. EMI options. 24×7 support. Save up to 30%." },
+      { title: "Endless Trips — Holiday Packages from India | Honeymoon, Family & Group Tours" },
+      { name: "description", content: "India's most-loved travel company. Bespoke holiday packages to Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland & 75+ countries. EMI options. 24×7 support." },
     ],
   }),
   loader: async () => {
-    const [{ rows }, posts] = await Promise.all([listPackages({ data: { limit: 6 } }), listPosts()]);
+    const [{ rows }, posts] = await Promise.all([listPackages({ data: { limit: 8 } }), listPosts()]);
     return { featured: rows, posts: posts.slice(0, 3) };
   },
   component: HomePage,
 });
+
+const categories = [
+  { icon: Mountain, label: "Mountains" },
+  { icon: Palmtree, label: "Beaches" },
+  { icon: Heart, label: "Honeymoon" },
+  { icon: Snowflake, label: "Snow" },
+  { icon: Building2, label: "Cities" },
+  { icon: Tent, label: "Adventure" },
+  { icon: Waves, label: "Islands" },
+  { icon: Sun, label: "Desert" },
+  { icon: Plane, label: "International" },
+];
 
 function HomePage() {
   const { featured, posts } = Route.useLoaderData();
@@ -25,47 +37,35 @@ function HomePage() {
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src={heroImg}
-            alt="Lake Palace Udaipur at golden hour — luxury India travel"
-            className="h-full w-full object-cover"
-            width={1600}
-            height={1800}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-royal-deep/60 via-royal-deep/40 to-royal-deep/90" />
+          <img src={heroImg} alt="India travel destinations" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/40" />
         </div>
 
-        <div className="relative mx-auto flex min-h-[92vh] max-w-[1400px] flex-col justify-end px-6 pb-16 pt-28 md:px-10 md:pb-24 md:pt-32">
-          <div className="reveal max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-gradient-gold px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-royal-deep shadow-gold">
-              <Sparkles className="h-3 w-3" /> Monsoon Sale · Save up to 30%
-            </span>
-            <h1 className="mt-6 font-display text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.95] tracking-tight text-ivory text-balance">
-              Where India's<br />
-              dreams <em className="text-gradient-gold not-italic">take flight.</em>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-ivory/85 text-pretty">
-              Handcrafted holidays for the modern Indian traveller — palaces in Rajasthan, beaches in Bali, snow in Switzerland. All-inclusive. EMI available. Truly worry-free.
-            </p>
-          </div>
+        <div className="relative mx-auto flex min-h-[78vh] max-w-[1200px] flex-col items-center justify-center px-6 py-24 text-center">
+          <span className="reveal inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold text-foreground shadow-soft">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Trusted by 12,000+ Indian travellers
+          </span>
+          <h1 className="reveal mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.98] tracking-tight text-white text-balance">
+            Not sure where to go?<br />
+            <span className="text-white/90">Perfect.</span>
+          </h1>
+          <p className="reveal mt-5 max-w-xl text-lg text-white/85" style={{ animationDelay: "120ms" }}>
+            Discover hand-picked stays and experiences across India and the world — designed for the way Indians travel.
+          </p>
 
-          {/* Search widget */}
-          <div className="reveal relative mt-10 rounded-2xl bg-white/95 p-4 shadow-luxe backdrop-blur md:p-3" style={{ animationDelay: "200ms" }}>
-            <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr_auto]">
-              <Field icon={<MapPin className="h-4 w-4" />} label="Destination" value="Goa, India" />
-              <Field icon={<Calendar className="h-4 w-4" />} label="Travel Date" value="Flexible" />
-              <Field icon={<Users className="h-4 w-4" />} label="Travellers" value="2 Adults" />
-              <Link
-                to="/packages"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-saffron px-7 py-4 text-sm font-bold uppercase tracking-widest text-white shadow-gold transition-transform hover:-translate-y-0.5 shine"
-              >
+          {/* Airbnb-style pill search */}
+          <div className="reveal mt-10 w-full max-w-3xl" style={{ animationDelay: "220ms" }}>
+            <div className="flex flex-col items-stretch divide-y divide-border rounded-3xl border border-border bg-white p-1.5 shadow-luxe md:flex-row md:items-center md:divide-x md:divide-y-0">
+              <SearchField icon={<MapPin className="h-4 w-4 text-primary" />} label="Where" value="Anywhere in India" />
+              <SearchField icon={<Calendar className="h-4 w-4 text-primary" />} label="When" value="Add dates" />
+              <SearchField icon={<Users className="h-4 w-4 text-primary" />} label="Who" value="2 adults" />
+              <Link to="/packages" className="m-1 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-rausch-deep">
                 <Search className="h-4 w-4" /> Search
               </Link>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2 px-1 text-[11px] text-muted-foreground">
-              <span className="font-semibold text-royal-deep">Popular:</span>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
               {["Kashmir", "Bali Honeymoon", "Dubai", "Ladakh", "Switzerland", "Singapore"].map((t) => (
-                <Link key={t} to="/packages" className="rounded-full border border-border bg-white px-3 py-1 hover:border-gold hover:text-royal">
+                <Link key={t} to="/packages" className="rounded-full bg-white/90 px-3 py-1.5 font-medium text-foreground hover:bg-white">
                   {t}
                 </Link>
               ))}
@@ -74,42 +74,39 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ============ TRUST STRIP ============ */}
-      <section className="border-b border-border bg-white">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-6 px-6 py-8 md:grid-cols-4 md:px-10">
-          {[
-            [<ShieldCheck className="h-6 w-6" />, "100% Trusted", "IATA · GST · Govt. recognised"],
-            [<BadgeIndianRupee className="h-6 w-6" />, "Easy EMI", "0% EMI on all major banks"],
-            [<Headphones className="h-6 w-6" />, "24×7 Support", "Indian advisor on WhatsApp"],
-            [<Heart className="h-6 w-6" />, "12,000+ Travellers", "Avg. rating 4.8 ★ on Google"],
-          ].map(([ic, t, b]) => (
-            <div key={t as string} className="flex items-start gap-3">
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-gold text-royal-deep shadow-gold">
-                {ic}
-              </div>
-              <div>
-                <p className="font-display text-base font-semibold text-royal-deep">{t}</p>
-                <p className="text-xs text-muted-foreground">{b}</p>
-              </div>
-            </div>
+      {/* ============ CATEGORY ROW ============ */}
+      <section className="sticky top-[73px] z-30 border-b border-border bg-white">
+        <div className="mx-auto flex max-w-[1400px] gap-8 overflow-x-auto px-6 py-4 md:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {categories.map((c, i) => (
+            <Link
+              key={c.label}
+              to="/packages"
+              className={`flex shrink-0 flex-col items-center gap-1.5 border-b-2 pb-3 pt-1 text-xs font-semibold transition ${i === 0 ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:border-foreground/30 hover:text-foreground"}`}
+            >
+              <c.icon className="h-6 w-6" strokeWidth={1.5} />
+              {c.label}
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* ============ DESTINATION TILES ============ */}
-      <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="eyebrow">Trending Destinations</span>
-          <div className="mx-auto mt-3 gold-rule" />
-          <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight text-royal-deep md:text-6xl text-balance">
-            India's favourite getaways
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            From the snow-clad Himalayas to the turquoise waters of the Maldives — pick your next escape.
-          </p>
+      {/* ============ FEATURED GRID ============ */}
+      <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">Popular trips for Indians</h2>
+          <Link to="/packages" className="hidden text-sm font-semibold text-foreground underline-offset-4 hover:underline md:inline">Show all →</Link>
         </div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((p: any, i: number) => <PackageCard key={p.id} p={p} index={i} />)}
+        </div>
+      </section>
 
-        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+      {/* ============ DESTINATION TILES ============ */}
+      <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">Inspiration for your next trip</h2>
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {[
             { name: "Kashmir", img: "https://images.unsplash.com/photo-1566837945700-30057527ade0?w=800", from: 18999 },
             { name: "Goa", img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800", from: 12999 },
@@ -123,120 +120,95 @@ function HomePage() {
             <Link
               key={d.name}
               to="/packages"
-              className="group relative aspect-[4/5] overflow-hidden rounded-2xl shadow-luxe"
-              style={{ animationDelay: `${i * 60}ms` }}
+              className="group block"
             >
-              <img src={d.img} alt={d.name} loading={i < 4 ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-110" />
-              <div className="absolute inset-0 bg-gradient-to-t from-royal-deep/85 via-royal-deep/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 text-ivory">
-                <h3 className="font-display text-2xl font-semibold drop-shadow">{d.name}</h3>
-                <p className="text-xs text-gold">From ₹{d.from.toLocaleString("en-IN")}</p>
+              <div className="relative aspect-square overflow-hidden rounded-2xl bg-muted">
+                <img src={d.img} alt={d.name} loading={i < 4 ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
-              <div className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-royal-deep">
-                Hot
+              <div className="mt-2.5 flex items-center justify-between">
+                <p className="text-[15px] font-semibold text-foreground">{d.name}</p>
+                <p className="text-xs text-muted-foreground">From ₹{d.from.toLocaleString("en-IN")}</p>
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* ============ OFFER BANNER ============ */}
-      <section className="bg-gradient-royal py-12 text-ivory">
-        <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-6 px-6 md:flex-row md:px-10">
-          <div className="flex items-center gap-4">
-            <div className="grid h-14 w-14 place-items-center rounded-full bg-gradient-gold text-royal-deep shadow-gold">
-              <Plane className="h-6 w-6" />
-            </div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-gold">Limited Period Offer</p>
-              <p className="font-display text-2xl font-semibold md:text-3xl">Honeymoon to Bali — flat ₹15,000 off + free spa</p>
-            </div>
-          </div>
-          <Link to="/packages" className="rounded-full bg-gradient-gold px-7 py-3 text-xs font-bold uppercase tracking-widest text-royal-deep shadow-gold shine">
-            Grab This Deal →
-          </Link>
-        </div>
-      </section>
-
-      {/* ============ FEATURED PACKAGES ============ */}
-      <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <span className="eyebrow">Handpicked Itineraries</span>
-            <div className="mt-3 gold-rule" />
-            <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight text-royal-deep md:text-6xl">
-              Bestselling holiday packages
-            </h2>
-            <p className="mt-3 max-w-xl text-muted-foreground">
-              All-inclusive packages with hotels, sightseeing, transfers and Indian meals. Customize anything.
-            </p>
-          </div>
-          <Link to="/packages" className="rounded-full border border-royal bg-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-royal-deep hover:bg-royal hover:text-ivory">
-            View All Packages →
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p: any, i: number) => <PackageCard key={p.id} p={p} index={i} />)}
-        </div>
-      </section>
-
-      {/* ============ WHY US ============ */}
-      <section className="relative overflow-hidden bg-gradient-royal py-24 text-ivory md:py-32">
-        <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-saffron/15 blur-3xl" />
-        <div className="relative mx-auto grid max-w-[1400px] gap-16 px-6 md:grid-cols-12 md:px-10">
-          <div className="md:col-span-5">
-            <span className="eyebrow text-gold">Why Endless Trips</span>
-            <div className="mt-3 gold-rule" />
-            <h2 className="mt-5 font-display text-4xl font-semibold leading-tight text-ivory md:text-6xl">
-              The luxury you deserve.<br />
-              <em className="text-gradient-gold not-italic">The trust you expect.</em>
-            </h2>
-            <p className="mt-6 text-ivory/75">
-              We're not a booking website. We're your personal travel concierge — Indian-owned, India-trained, India-loved.
-            </p>
-          </div>
-          <div className="space-y-8 md:col-span-7">
-            {[
-              ["Designed for Indian families", "Veg & Jain meal planning, kid-friendly activities, senior-friendly pace, Indian guides abroad."],
-              ["Best price guarantee", "If you find the same package cheaper anywhere, we'll match it. No hidden costs, ever."],
-              ["A real human, always", "WhatsApp your dedicated travel advisor anytime — before, during and after your trip."],
-              ["Visa & forex sorted", "End-to-end visa assistance, forex cards, travel insurance, airport transfers — all in one place."],
-            ].map(([t, b], i) => (
-              <div key={t} className="flex gap-5 border-t border-ivory/15 pt-6">
-                <span className="font-display text-3xl font-semibold text-gold">0{i + 1}</span>
-                <div>
-                  <h3 className="font-display text-2xl font-semibold text-ivory">{t}</h3>
-                  <p className="mt-2 text-ivory/70">{b}</p>
-                </div>
+      {/* ============ TRUST BAND ============ */}
+      <section className="border-y border-border bg-secondary">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-6 px-6 py-12 md:grid-cols-4 md:px-10">
+          {[
+            [<ShieldCheck className="h-6 w-6" />, "100% Trusted", "IATA · GST · Govt. recognised"],
+            [<BadgeIndianRupee className="h-6 w-6" />, "0% EMI", "On all major Indian banks"],
+            [<Headphones className="h-6 w-6" />, "24×7 Support", "Real humans on WhatsApp"],
+            [<Star className="h-6 w-6 fill-current" />, "4.8 / 5", "From 12,000+ Google reviews"],
+          ].map(([ic, t, b]) => (
+            <div key={t as string} className="flex items-start gap-3">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rausch-soft text-primary">
+                {ic}
               </div>
+              <div>
+                <p className="text-base font-bold text-foreground">{t}</p>
+                <p className="text-sm text-muted-foreground">{b}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ EDITORIAL CTA ============ */}
+      <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10">
+        <div className="grid gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-rausch-soft via-white to-secondary p-10 md:grid-cols-2 md:p-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">Plan with a human</p>
+            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-foreground md:text-5xl text-balance">
+              Tell us your dream. We'll handle every detail.
+            </h2>
+            <p className="mt-4 max-w-md text-foreground/70">
+              Free consultation. Honest advice. A travel plan in 24 hours — no pressure, ever. Veg & Jain meals, Indian guides abroad, EMI options included.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/contact" className="rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white hover:bg-rausch-deep">
+                Plan my holiday
+              </Link>
+              <a href="https://wa.me/917285064444" className="rounded-full border border-foreground/15 bg-white px-7 py-3.5 text-sm font-semibold text-foreground hover:border-foreground">
+                WhatsApp us
+              </a>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600",
+              "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
+              "https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=600",
+              "https://images.unsplash.com/photo-1473625247510-8ceb1760943f?w=600",
+            ].map((src, i) => (
+              <img key={i} src={src} alt="" loading="lazy" className={`aspect-square w-full rounded-2xl object-cover ${i % 2 ? "translate-y-6" : ""}`} />
             ))}
           </div>
         </div>
       </section>
 
       {/* ============ TESTIMONIALS ============ */}
-      <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="eyebrow">Loved by 12,000+ Indian travellers</span>
-          <div className="mx-auto mt-3 gold-rule" />
-          <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight text-royal-deep md:text-6xl">
-            Stories from happy guests
-          </h2>
-        </div>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-[1400px] px-6 py-16 md:px-10">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">What travellers are saying</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {[
-            { n: "Priya & Rohan", c: "Ahmedabad", t: "Bali Honeymoon", q: "Every detail was perfect — the villa, the candle-lit dinner, even the spa surprise. Truly luxurious." },
-            { n: "The Mehta Family", c: "Mumbai", t: "Switzerland 9N", q: "Travelling with parents and kids was a breeze. Indian meals every day, comfortable pace, and warm guides." },
-            { n: "Anjali Sharma", c: "Pune", t: "Kashmir 6N", q: "Endless Trips planned everything — from Srinagar shikara rides to Gulmarg gondola. Worth every rupee." },
+            { n: "Priya & Rohan", c: "Ahmedabad", t: "Bali Honeymoon", q: "Every detail was perfect — the villa, the candle-lit dinner, even the spa surprise." },
+            { n: "The Mehta Family", c: "Mumbai", t: "Switzerland 9N", q: "Travelling with parents and kids was a breeze. Indian meals every day, comfortable pace." },
+            { n: "Anjali Sharma", c: "Pune", t: "Kashmir 6N", q: "From Srinagar shikara rides to Gulmarg gondola — worth every rupee." },
           ].map((t) => (
-            <div key={t.n} className="luxe-card flex h-full flex-col p-7">
-              <p className="text-gold text-lg">★★★★★</p>
-              <p className="mt-4 flex-1 font-serif text-lg italic text-royal-deep/85">"{t.q}"</p>
-              <div className="mt-6 border-t border-border pt-4">
-                <p className="font-display text-lg font-semibold text-royal-deep">{t.n}</p>
-                <p className="text-xs text-muted-foreground">{t.c} · {t.t}</p>
+            <div key={t.n} className="rounded-2xl border border-border bg-white p-7 transition hover:shadow-luxe">
+              <div className="flex gap-0.5 text-primary">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
+              <p className="mt-4 text-foreground/85">"{t.q}"</p>
+              <div className="mt-6 flex items-center gap-3 border-t border-border pt-4">
+                <div className="grid h-10 w-10 place-items-center rounded-full bg-rausch-soft text-sm font-bold text-primary">
+                  {t.n.split(" ").map(s => s[0]).join("").slice(0, 2)}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">{t.n}</p>
+                  <p className="text-xs text-muted-foreground">{t.c} · {t.t}</p>
+                </div>
               </div>
             </div>
           ))}
@@ -244,57 +216,24 @@ function HomePage() {
       </section>
 
       {/* ============ JOURNAL ============ */}
-      <section className="bg-sand/40 py-20 md:py-28">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <span className="eyebrow">From the Journal</span>
-              <div className="mt-3 gold-rule" />
-              <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight text-royal-deep md:text-6xl">Travel inspiration</h2>
-            </div>
-            <Link to="/journal" className="text-sm font-semibold uppercase tracking-widest text-royal hover:text-gold">All entries →</Link>
-          </div>
-          <div className="grid gap-8 md:grid-cols-3">
-            {posts.map((p: any) => (
-              <Link key={p.id} to="/journal/$slug" params={{ slug: p.slug }} className="luxe-card group block">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={p.hero_image ?? ""} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                </div>
-                <div className="p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-gold">{new Date(p.published_at).toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })}</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-royal-deep text-balance">{p.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{p.excerpt}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+      <section className="mx-auto max-w-[1400px] px-6 py-16 md:px-10">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">From our journal</h2>
+          <Link to="/journal" className="hidden text-sm font-semibold text-foreground underline-offset-4 hover:underline md:inline">All entries →</Link>
         </div>
-      </section>
-
-      {/* ============ CTA ============ */}
-      <section className="relative overflow-hidden bg-royal-deep text-ivory">
-        <div className="absolute inset-0 opacity-30">
-          <img src={heroImg} alt="" className="h-full w-full object-cover" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-royal-deep via-royal-deep/85 to-royal-deep/60" />
-        <div className="relative mx-auto max-w-[1400px] px-6 py-24 text-center md:px-10 md:py-32">
-          <span className="eyebrow text-gold">Begin your story</span>
-          <div className="mx-auto mt-3 gold-rule" />
-          <h2 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-7xl text-balance">
-            Where shall we send<br />
-            <em className="text-gradient-gold not-italic">you next?</em>
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-ivory/80">
-            Free consultation. Honest advice. A travel plan in 24 hours — no pressure, ever.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link to="/contact" className="rounded-full bg-gradient-gold px-8 py-4 text-xs font-bold uppercase tracking-widest text-royal-deep shadow-gold shine">
-              Plan My Holiday
+        <div className="grid gap-6 md:grid-cols-3">
+          {posts.map((p: any) => (
+            <Link key={p.id} to="/journal/$slug" params={{ slug: p.slug }} className="group block">
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+                <img src={p.hero_image ?? ""} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {new Date(p.published_at).toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })}
+              </p>
+              <h3 className="mt-1 text-lg font-bold leading-snug text-foreground text-balance">{p.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{p.excerpt}</p>
             </Link>
-            <a href="https://wa.me/917285064444" className="rounded-full border border-ivory/40 bg-white/5 px-8 py-4 text-xs font-bold uppercase tracking-widest text-ivory backdrop-blur hover:bg-white/10">
-              WhatsApp Us
-            </a>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -311,14 +250,14 @@ function HomePage() {
   );
 }
 
-function Field({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+function SearchField({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 transition hover:border-gold">
-      <span className="text-gold">{icon}</span>
-      <div className="flex-1">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
-        <p className="text-sm font-semibold text-royal-deep">{value}</p>
-      </div>
-    </div>
+    <button className="flex flex-1 items-center gap-3 rounded-2xl px-5 py-3 text-left transition hover:bg-muted">
+      <span className="grid h-9 w-9 place-items-center rounded-full bg-rausch-soft">{icon}</span>
+      <span>
+        <span className="block text-[11px] font-bold uppercase tracking-wider text-foreground">{label}</span>
+        <span className="block text-sm text-muted-foreground">{value}</span>
+      </span>
+    </button>
   );
 }
