@@ -7,12 +7,19 @@ const searchSchema = z.object({
   region: z.enum(["all", "domestic", "international"]).optional().default("all"),
 });
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/packages")({
   head: () => ({
     meta: [
-      { title: "All Travel Packages — Domestic & International | Endless Trips" },
+      { title: "Holiday Packages — Custom Itineraries from India" },
       { name: "description", content: "Browse 45+ handcrafted holiday packages from India — Kashmir, Ladakh, Goa, Bali, Dubai, Switzerland, Japan and more. Starting ₹7,500." },
+      { property: "og:title", content: "Holiday Packages — Custom Itineraries from India" },
+      { property: "og:description", content: "Browse 45+ handcrafted holiday packages from India — Kashmir, Ladakh, Goa, Bali, Dubai, Switzerland, Japan and more. Starting ₹7,500." },
+      { property: "og:url", content: `${SITE}/packages` },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/packages` }],
   }),
   validateSearch: searchSchema,
   loaderDeps: ({ search: { region } }) => ({ region }),
