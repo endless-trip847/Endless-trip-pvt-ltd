@@ -1,12 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import aboutImg from "@/assets/about-craft.jpg";
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Endless Trips — India's Editorial Travel Atelier Since 2011" },
+      { title: "About Endless Trips — India's Travel Atelier Since 2011" },
       { name: "description", content: "Founded in Ahmedabad, Endless Trips has crafted holidays for 12,000+ Indian travellers across 75+ countries. Meet the team behind the journeys." },
+      { property: "og:title", content: "About Endless Trips — India's Travel Atelier Since 2011" },
+      { property: "og:description", content: "Founded in Ahmedabad, Endless Trips has crafted holidays for 12,000+ Indian travellers across 75+ countries. Meet the team behind the journeys." },
+      { property: "og:url", content: `${SITE}/about` },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/about` }],
   }),
   component: AboutPage,
 });
@@ -17,7 +24,7 @@ function AboutPage() {
       <section className="mx-auto max-w-[1400px] px-6 pt-20 pb-12 md:px-10 md:pt-28">
         <p className="eyebrow">Colophon</p>
         <h1 className="mt-4 max-w-5xl font-display text-6xl leading-[0.95] tracking-tight md:text-[8rem] text-balance">
-          We design journeys the way an editor builds a magazine — slowly, on purpose.
+          About Endless Trips — Curating Journeys for the Indian Traveller
         </h1>
       </section>
 
