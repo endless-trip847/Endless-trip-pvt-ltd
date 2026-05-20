@@ -43,7 +43,7 @@ function PackagesPage() {
       <span className="eyebrow">All Holiday Packages</span>
       <div className="mt-3 gold-rule" />
       <h1 className="mt-5 max-w-4xl font-display text-5xl font-semibold leading-[0.95] tracking-tight text-royal-deep md:text-7xl text-balance">
-        Find your <em className="text-gradient-gold not-italic">perfect</em> getaway.
+        Holiday Packages — Custom Itineraries for Every Traveller
       </h1>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">
         45+ all-inclusive packages — hotels, flights, sightseeing, transfers and Indian meals included. Every detail customizable.
