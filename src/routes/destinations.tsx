@@ -50,7 +50,7 @@ function Group({ title, items }: { title: string; items: { destination: string; 
         {items.map((d: any) => (
           <Link key={d.destination} to="/packages" className="group block overflow-hidden rounded-2xl shadow-luxe">
             <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-              <img src={d.hero_image} alt={d.destination} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
+              <img src={d.hero_image} alt={`${d.destination} holiday destination`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-royal-deep/85 via-royal-deep/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 text-ivory">
                 <h3 className="font-display text-2xl font-semibold drop-shadow">{d.destination}</h3>
