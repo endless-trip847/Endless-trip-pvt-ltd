@@ -24,7 +24,7 @@ export const Route = createFileRoute("/packages/$slug")({
         { property: "og:description", content: desc },
         { property: "og:url", content: url },
         { property: "og:type", content: "product" },
-        { property: "og:image", content: p.hero_image ?? "" },
+        { property: "og:image", content: String(p.hero_image ?? "") },
         { property: "product:price:amount", content: String(p.price) },
         { property: "product:price:currency", content: "INR" },
       ],
