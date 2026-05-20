@@ -23,9 +23,9 @@ export const Route = createFileRoute("/journal/$slug")({
         { property: "og:description", content: desc },
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
-        { property: "og:image", content: post.hero_image ?? "" },
-        { property: "article:published_time", content: post.published_at },
-        { property: "article:author", content: post.author },
+        { property: "og:image", content: String(post.hero_image ?? "") },
+        { property: "article:published_time", content: String(post.published_at ?? "") },
+        { property: "article:author", content: String(post.author ?? "") },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
