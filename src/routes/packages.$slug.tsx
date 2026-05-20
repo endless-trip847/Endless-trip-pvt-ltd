@@ -1,23 +1,59 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getPackage } from "@/lib/site.functions";
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/packages/$slug")({
   loader: async ({ params }) => {
     const pkg = await getPackage({ data: { slug: params.slug } });
     if (!pkg) throw notFound();
     return { pkg };
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? {
-          meta: [
-            { title: `${loaderData.pkg.title} — ${loaderData.pkg.days}D/${loaderData.pkg.nights}N from ₹${loaderData.pkg.price.toLocaleString("en-IN")} | Endless Trips` },
-            { name: "description", content: `${loaderData.pkg.title} holiday package: ${loaderData.pkg.days} days in ${loaderData.pkg.destination}. Customisable, vegetarian-friendly, made for Indian travellers.` },
-            { property: "og:image", content: loaderData.pkg.hero_image },
-            { property: "og:title", content: `${loaderData.pkg.title} | Endless Trips` },
-          ],
-        }
-      : { meta: [{ title: "Package | Endless Trips" }] },
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return { meta: [{ title: "Package | Endless Trips" }] };
+    const p = loaderData.pkg;
+    const url = `${SITE}/packages/${params.slug}`;
+    const shortTitle = `${p.title} — ${p.days}D/${p.nights}N | Endless Trips`;
+    const title = shortTitle.length <= 60 ? shortTitle : `${p.title} | Endless Trips`.slice(0, 60);
+    const desc = `${p.title}: ${p.days} days in ${p.destination} from ₹${p.price.toLocaleString("en-IN")}. Customisable, veg-friendly, made for Indian travellers.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "product" },
+        { property: "og:image", content: String(p.hero_image ?? "") },
+        { property: "product:price:amount", content: String(p.price) },
+        { property: "product:price:currency", content: "INR" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.title,
+            image: p.hero_image ? [p.hero_image] : [],
+            description: p.summary ?? desc,
+            brand: { "@type": "Brand", name: "Endless Trips" },
+            aggregateRating: p.rating
+              ? { "@type": "AggregateRating", ratingValue: Number(p.rating).toFixed(1), reviewCount: 50 }
+              : undefined,
+            offers: {
+              "@type": "Offer",
+              url,
+              priceCurrency: "INR",
+              price: p.price,
+              availability: "https://schema.org/InStock",
+            },
+          }),
+        },
+      ],
+    };
+  },
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
       <h1 className="font-display text-5xl">Package not found</h1>

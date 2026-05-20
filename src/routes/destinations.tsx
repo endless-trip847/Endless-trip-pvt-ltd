@@ -1,12 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { listDestinations } from "@/lib/site.functions";
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/destinations")({
   head: () => ({
     meta: [
-      { title: "Destinations We Curate — Domestic & International | Endless Trips" },
+      { title: "Destinations — Curated Escapes for Indian Travellers" },
       { name: "description", content: "From Kashmir's meadows to Bali's beaches — explore every destination Endless Trips designs for Indian travellers." },
+      { property: "og:title", content: "Destinations — Curated Escapes for Indian Travellers" },
+      { property: "og:description", content: "From Kashmir's meadows to Bali's beaches — explore every destination Endless Trips designs for Indian travellers." },
+      { property: "og:url", content: `${SITE}/destinations` },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/destinations` }],
   }),
   loader: async () => ({ destinations: await listDestinations() }),
   component: DestinationsPage,
@@ -21,7 +28,7 @@ function DestinationsPage() {
       <span className="eyebrow">An Atlas of Wonders</span>
       <div className="mt-3 gold-rule" />
       <h1 className="mt-5 font-display text-5xl font-semibold leading-[0.95] tracking-tight text-royal-deep md:text-7xl text-balance">
-        Where would you like<br /><em className="text-gradient-gold not-italic">to escape next?</em>
+        Our Destinations — Hand-picked Escapes Across the World
       </h1>
       <p className="mt-5 max-w-xl text-lg text-muted-foreground">
         From Himalayan retreats to European castles — every destination, lovingly curated for Indian travellers.
@@ -43,7 +50,7 @@ function Group({ title, items }: { title: string; items: { destination: string; 
         {items.map((d: any) => (
           <Link key={d.destination} to="/packages" className="group block overflow-hidden rounded-2xl shadow-luxe">
             <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-              <img src={d.hero_image} alt={d.destination} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
+              <img src={d.hero_image} alt={`${d.destination} holiday destination`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-royal-deep/85 via-royal-deep/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 text-ivory">
                 <h3 className="font-display text-2xl font-semibold drop-shadow">{d.destination}</h3>

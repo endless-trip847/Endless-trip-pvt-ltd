@@ -1,0 +1,12 @@
+# Endless Trips
+
+> India's bespoke holiday designers. Handcrafted domestic and international travel packages — Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland, Japan and 75+ countries. Made for Indian travellers, with veg/Jain meals, EMI options and 24×7 WhatsApp support.
+
+## Pages
+
+- [Home](/): Hero search and featured holiday packages.
+- [About](/about): Endless Trips' story, team and craft since 2011.
+- [Destinations](/destinations): Curated escapes across India and the world.
+- [Packages](/packages): 45+ customisable holiday itineraries with prices.
+- [Journal](/journal): Long-form travel stories and destination guides.
+- [Contact](/contact): Plan a custom itinerary with our travel designers.

@@ -7,12 +7,19 @@ const searchSchema = z.object({
   region: z.enum(["all", "domestic", "international"]).optional().default("all"),
 });
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/packages")({
   head: () => ({
     meta: [
-      { title: "All Travel Packages — Domestic & International | Endless Trips" },
+      { title: "Holiday Packages — Custom Itineraries from India" },
       { name: "description", content: "Browse 45+ handcrafted holiday packages from India — Kashmir, Ladakh, Goa, Bali, Dubai, Switzerland, Japan and more. Starting ₹7,500." },
+      { property: "og:title", content: "Holiday Packages — Custom Itineraries from India" },
+      { property: "og:description", content: "Browse 45+ handcrafted holiday packages from India — Kashmir, Ladakh, Goa, Bali, Dubai, Switzerland, Japan and more. Starting ₹7,500." },
+      { property: "og:url", content: `${SITE}/packages` },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/packages` }],
   }),
   validateSearch: searchSchema,
   loaderDeps: ({ search: { region } }) => ({ region }),
@@ -36,7 +43,7 @@ function PackagesPage() {
       <span className="eyebrow">All Holiday Packages</span>
       <div className="mt-3 gold-rule" />
       <h1 className="mt-5 max-w-4xl font-display text-5xl font-semibold leading-[0.95] tracking-tight text-royal-deep md:text-7xl text-balance">
-        Find your <em className="text-gradient-gold not-italic">perfect</em> getaway.
+        Holiday Packages — Custom Itineraries for Every Traveller
       </h1>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">
         45+ all-inclusive packages — hotels, flights, sightseeing, transfers and Indian meals included. Every detail customizable.

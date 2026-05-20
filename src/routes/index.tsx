@@ -4,11 +4,21 @@ import { listPackages, listPosts } from "@/lib/site.functions";
 import { PackageCard } from "@/components/site/PackageCard";
 import { Search, MapPin, Calendar, Users, Mountain, Palmtree, Building2, Snowflake, Heart, Tent, Plane, Waves, Sun, Star, ShieldCheck, Headphones, BadgeIndianRupee } from "lucide-react";
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Endless Trips — Holiday Packages from India | Honeymoon, Family & Group Tours" },
+      { title: "Endless Trips — Bespoke Holiday Packages from India" },
       { name: "description", content: "India's most-loved travel company. Bespoke holiday packages to Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland & 75+ countries. EMI options. 24×7 support." },
+      { property: "og:title", content: "Endless Trips — Bespoke Holiday Packages from India" },
+      { property: "og:description", content: "India's most-loved travel company. Bespoke holiday packages to Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland & 75+ countries. EMI options. 24×7 support." },
+      { property: "og:url", content: `${SITE}/` },
+      { property: "og:type", content: "website" },
+    ],
+    links: [
+      { rel: "canonical", href: `${SITE}/` },
+      { rel: "preload", as: "image", href: "/src/assets/hero-india-luxury.jpg", fetchpriority: "high" } as any,
     ],
   }),
   loader: async () => {
@@ -37,7 +47,15 @@ function HomePage() {
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="India travel destinations" className="h-full w-full object-cover" />
+          <img
+            src={heroImg}
+            alt="Luxury India and world travel destinations curated by Endless Trips"
+            width={1920}
+            height={1280}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/40" />
         </div>
 
@@ -46,10 +64,10 @@ function HomePage() {
             <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Trusted by 12,000+ Indian travellers
           </span>
           <h1 className="reveal mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.98] tracking-tight text-white text-balance">
-            Not sure where to go?<br />
-            <span className="text-white/90">Perfect.</span>
+            Endless Trips — Bespoke Holiday<br />
+            <span className="text-white/90">Packages from India.</span>
           </h1>
-          <p className="reveal mt-5 max-w-xl text-lg text-white/85" style={{ animationDelay: "120ms" }}>
+          <p className="reveal mt-5 max-w-xl text-lg text-white/90" style={{ animationDelay: "120ms" }}>
             Discover hand-picked stays and experiences across India and the world — designed for the way Indians travel.
           </p>
 
@@ -123,7 +141,7 @@ function HomePage() {
               className="group block"
             >
               <div className="relative aspect-square overflow-hidden rounded-2xl bg-muted">
-                <img src={d.img} alt={d.name} loading={i < 4 ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={d.img} alt={`${d.name} holiday destination`} loading={i < 4 ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="mt-2.5 flex items-center justify-between">
                 <p className="text-[15px] font-semibold text-foreground">{d.name}</p>
