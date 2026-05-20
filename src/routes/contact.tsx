@@ -5,12 +5,19 @@ import { useServerFn } from "@tanstack/react-start";
 import { submitInquiry } from "@/lib/site.functions";
 import { toast } from "sonner";
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Endless Trips — Plan Your Custom Holiday from India" },
+      { title: "Contact Endless Trips — Plan Your Custom Holiday" },
       { name: "description", content: "Tell us where you'd like to go. Our travel designers will craft a personalised itinerary within 24 hours. WhatsApp +91 72850 64444." },
+      { property: "og:title", content: "Contact Endless Trips — Plan Your Custom Holiday" },
+      { property: "og:description", content: "Tell us where you'd like to go. Our travel designers will craft a personalised itinerary within 24 hours. WhatsApp +91 72850 64444." },
+      { property: "og:url", content: `${SITE}/contact` },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/contact` }],
   }),
   validateSearch: z.object({ pkg: z.string().optional() }),
   component: ContactPage,
