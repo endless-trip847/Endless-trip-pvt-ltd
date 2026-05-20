@@ -141,7 +141,7 @@ function HomePage() {
               className="group block"
             >
               <div className="relative aspect-square overflow-hidden rounded-2xl bg-muted">
-                <img src={d.img} alt={d.name} loading={i < 4 ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={d.img} alt={`${d.name} holiday destination`} loading={i < 4 ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="mt-2.5 flex items-center justify-between">
                 <p className="text-[15px] font-semibold text-foreground">{d.name}</p>
