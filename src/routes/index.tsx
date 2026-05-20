@@ -4,11 +4,21 @@ import { listPackages, listPosts } from "@/lib/site.functions";
 import { PackageCard } from "@/components/site/PackageCard";
 import { Search, MapPin, Calendar, Users, Mountain, Palmtree, Building2, Snowflake, Heart, Tent, Plane, Waves, Sun, Star, ShieldCheck, Headphones, BadgeIndianRupee } from "lucide-react";
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Endless Trips — Holiday Packages from India | Honeymoon, Family & Group Tours" },
+      { title: "Endless Trips — Bespoke Holiday Packages from India" },
       { name: "description", content: "India's most-loved travel company. Bespoke holiday packages to Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland & 75+ countries. EMI options. 24×7 support." },
+      { property: "og:title", content: "Endless Trips — Bespoke Holiday Packages from India" },
+      { property: "og:description", content: "India's most-loved travel company. Bespoke holiday packages to Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland & 75+ countries. EMI options. 24×7 support." },
+      { property: "og:url", content: `${SITE}/` },
+      { property: "og:type", content: "website" },
+    ],
+    links: [
+      { rel: "canonical", href: `${SITE}/` },
+      { rel: "preload", as: "image", href: "/src/assets/hero-india-luxury.jpg", fetchpriority: "high" } as any,
     ],
   }),
   loader: async () => {
