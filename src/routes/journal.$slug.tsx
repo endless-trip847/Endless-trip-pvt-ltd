@@ -1,22 +1,55 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getPost } from "@/lib/site.functions";
 
+const SITE = "https://endless-holidays.lovable.app";
+
 export const Route = createFileRoute("/journal/$slug")({
   loader: async ({ params }) => {
     const post = await getPost({ data: { slug: params.slug } });
     if (!post) throw notFound();
     return { post };
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? {
-          meta: [
-            { title: `${loaderData.post.title} | Endless Trips Journal` },
-            { name: "description", content: loaderData.post.excerpt ?? loaderData.post.title },
-            { property: "og:image", content: loaderData.post.hero_image ?? "" },
-          ],
-        }
-      : { meta: [{ title: "Journal" }] },
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return { meta: [{ title: "Journal" }] };
+    const post = loaderData.post;
+    const url = `${SITE}/journal/${params.slug}`;
+    const title = post.title.length <= 60 ? post.title : post.title.slice(0, 57) + "…";
+    const desc = (post.excerpt ?? post.title).slice(0, 160);
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+        { property: "og:image", content: post.hero_image ?? "" },
+        { property: "article:published_time", content: post.published_at },
+        { property: "article:author", content: post.author },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: post.title,
+            description: desc,
+            image: post.hero_image ? [post.hero_image] : [],
+            datePublished: post.published_at,
+            author: { "@type": "Person", name: post.author },
+            publisher: {
+              "@type": "Organization",
+              name: "Endless Trips",
+              logo: { "@type": "ImageObject", url: `${SITE}/favicon.ico` },
+            },
+            mainEntityOfPage: url,
+          }),
+        },
+      ],
+    };
+  },
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
       <h1 className="font-display text-5xl">Story not found</h1>
