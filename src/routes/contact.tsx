@@ -89,8 +89,8 @@ function ContactPage() {
             <Field label="Number of travellers" name="travelers" type="number" defaultValue="2" min={1} />
           </div>
           <div>
-            <label className="eyebrow mb-2 block">Estimated budget per person</label>
-            <select name="budget" className="w-full border border-input bg-background px-4 py-3 text-base">
+            <label htmlFor="contact-budget" className="eyebrow mb-2 block">Estimated budget per person</label>
+            <select id="contact-budget" name="budget" aria-label="Estimated budget per person" className="w-full border border-input bg-background px-4 py-3 text-base">
               <option value="">Select budget</option>
               <option>Under ₹50,000</option>
               <option>₹50,000 – ₹1,00,000</option>
@@ -100,8 +100,8 @@ function ContactPage() {
             </select>
           </div>
           <div>
-            <label className="eyebrow mb-2 block">Tell us more</label>
-            <textarea name="message" rows={5} placeholder="Honeymoon, family, dietary needs, preferred pace…" className="w-full border border-input bg-background px-4 py-3 text-base" />
+            <label htmlFor="contact-message" className="eyebrow mb-2 block">Tell us more</label>
+            <textarea id="contact-message" name="message" rows={5} aria-label="Tell us more about your trip" placeholder="Honeymoon, family, dietary needs, preferred pace…" className="w-full border border-input bg-background px-4 py-3 text-base" />
           </div>
           <button disabled={loading} className="w-full rounded-full bg-ink py-4 text-xs uppercase tracking-[0.25em] text-cream disabled:opacity-60">
             {loading ? "Sending…" : "Send enquiry"}
