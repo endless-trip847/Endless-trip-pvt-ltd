@@ -63,7 +63,7 @@ function ContactPage() {
         <aside className="md:col-span-5">
           <p className="eyebrow">Correspondence</p>
           <h1 className="mt-3 font-display text-6xl leading-[0.95] tracking-tight md:text-8xl">
-            Tell us<br/><em className="text-terracotta">your dream.</em>
+            Contact Endless Trips — Plan Your Next Journey
           </h1>
           <p className="mt-6 max-w-md text-lg text-muted-foreground">
             Share a few details and one of our travel designers will respond — usually within a few hours, always within a day.
