@@ -113,11 +113,12 @@ function ContactPage() {
 }
 
 function Field(props: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
-  const { label, ...rest } = props;
+  const { label, name, id, ...rest } = props;
+  const inputId = id ?? `contact-${name}`;
   return (
     <div>
-      <label className="eyebrow mb-2 block">{label}{rest.required && " *"}</label>
-      <input {...rest} className="w-full border border-input bg-background px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-ring" />
+      <label htmlFor={inputId} className="eyebrow mb-2 block">{label}{rest.required && " *"}</label>
+      <input id={inputId} name={name} aria-label={label} {...rest} className="w-full border border-input bg-background px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-ring" />
     </div>
   );
 }
