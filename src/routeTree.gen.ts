@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as DestinationsRouteImport } from './routes/destinations'
@@ -18,6 +19,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PackagesSlugRouteImport } from './routes/packages.$slug'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PackagesRoute = PackagesRouteImport.update({
   id: '/packages',
   path: '/packages',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/destinations': typeof DestinationsRoute
   '/journal': typeof JournalRouteWithChildren
   '/packages': typeof PackagesRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/packages/$slug': typeof PackagesSlugRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/destinations': typeof DestinationsRoute
   '/journal': typeof JournalRouteWithChildren
   '/packages': typeof PackagesRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/packages/$slug': typeof PackagesSlugRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/destinations': typeof DestinationsRoute
   '/journal': typeof JournalRouteWithChildren
   '/packages': typeof PackagesRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/packages/$slug': typeof PackagesSlugRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/destinations'
     | '/journal'
     | '/packages'
+    | '/sitemap.xml'
     | '/journal/$slug'
     | '/packages/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/destinations'
     | '/journal'
     | '/packages'
+    | '/sitemap.xml'
     | '/journal/$slug'
     | '/packages/$slug'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/destinations'
     | '/journal'
     | '/packages'
+    | '/sitemap.xml'
     | '/journal/$slug'
     | '/packages/$slug'
   fileRoutesById: FileRoutesById
@@ -130,10 +142,18 @@ export interface RootRouteChildren {
   DestinationsRoute: typeof DestinationsRoute
   JournalRoute: typeof JournalRouteWithChildren
   PackagesRoute: typeof PackagesRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/packages': {
       id: '/packages'
       path: '/packages'
@@ -223,7 +243,18 @@ const rootRouteChildren: RootRouteChildren = {
   DestinationsRoute: DestinationsRoute,
   JournalRoute: JournalRouteWithChildren,
   PackagesRoute: PackagesRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
