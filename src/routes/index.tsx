@@ -47,7 +47,15 @@ function HomePage() {
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="India travel destinations" className="h-full w-full object-cover" />
+          <img
+            src={heroImg}
+            alt="Luxury India and world travel destinations curated by Endless Trips"
+            width={1920}
+            height={1280}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/40" />
         </div>
 
@@ -56,10 +64,10 @@ function HomePage() {
             <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Trusted by 12,000+ Indian travellers
           </span>
           <h1 className="reveal mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.98] tracking-tight text-white text-balance">
-            Not sure where to go?<br />
-            <span className="text-white/90">Perfect.</span>
+            Endless Trips — Bespoke Holiday<br />
+            <span className="text-white/90">Packages from India.</span>
           </h1>
-          <p className="reveal mt-5 max-w-xl text-lg text-white/85" style={{ animationDelay: "120ms" }}>
+          <p className="reveal mt-5 max-w-xl text-lg text-white/90" style={{ animationDelay: "120ms" }}>
             Discover hand-picked stays and experiences across India and the world — designed for the way Indians travel.
           </p>
 
