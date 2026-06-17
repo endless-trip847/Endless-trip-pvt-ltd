@@ -168,7 +168,7 @@ function PackageDetail() {
       {/* Hero */}
       <header className="relative">
         <div className="relative h-[58vh] min-h-[480px] overflow-hidden md:h-[72vh]">
-          <img src={pkg.hero_image} alt={pkg.title} className="h-full w-full object-cover" fetchpriority="high" />
+          <img src={pkg.hero_image} alt={pkg.title} className="h-full w-full object-cover" fetchPriority="high" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-12 md:pb-16">
             <div className="mx-auto max-w-[1400px] text-cream">
