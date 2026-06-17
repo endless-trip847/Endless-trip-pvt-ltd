@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, MessageCircle, Globe } from "lucide-react";
+import logoAsset from "@/assets/logo.webp.asset.json";
 
 export function SiteFooter() {
   return (
