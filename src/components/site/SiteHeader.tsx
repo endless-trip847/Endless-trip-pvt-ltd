@@ -16,11 +16,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-6 py-4 md:px-10">
-        <Link to="/" className="flex items-center gap-1.5">
-          <svg viewBox="0 0 32 32" className="h-7 w-7 text-primary" fill="currentColor" aria-hidden>
-            <path d="M16 1c-4 0-7 3-7 7 0 4 3 8 7 14 4-6 7-10 7-14 0-4-3-7-7-7zm0 10a3 3 0 110-6 3 3 0 010 6z"/>
-          </svg>
-          <span className="text-[22px] font-bold tracking-tight text-primary">endlesstrips</span>
+        <Link to="/" className="flex items-center">
+          <img
+            src={logoAsset.url}
+            alt="Endless Trips"
+            className="h-10 w-auto object-contain"
+            loading="eager"
+          />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
