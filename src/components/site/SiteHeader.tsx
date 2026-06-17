@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Globe, Search } from "lucide-react";
+import logoAsset from "@/assets/logo.webp.asset.json";
 
 const links = [
   { to: "/destinations", label: "Stays" },
