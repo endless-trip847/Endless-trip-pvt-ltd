@@ -6,10 +6,10 @@ const SITE = "https://endless-holidays.lovable.app";
 export const Route = createFileRoute("/journal")({
   head: () => ({
     meta: [
-      { title: "The Journal — Travel Stories and Guides" },
-      { name: "description", content: "Long-form travel writing, destination guides and tips from the Endless Trips atelier — written for Indian travellers." },
-      { property: "og:title", content: "The Journal — Travel Stories and Guides" },
-      { property: "og:description", content: "Long-form travel writing, destination guides and tips from the Endless Trips atelier — written for Indian travellers." },
+      { title: "The Journal - Travel Stories and Guides" },
+      { name: "description", content: "Long-form travel writing, destination guides and tips from the Endless Trips atelier - written for Indian travellers." },
+      { property: "og:title", content: "The Journal - Travel Stories and Guides" },
+      { property: "og:description", content: "Long-form travel writing, destination guides and tips from the Endless Trips atelier - written for Indian travellers." },
       { property: "og:url", content: `${SITE}/journal` },
       { property: "og:type", content: "website" },
     ],
@@ -25,7 +25,7 @@ function JournalPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
       <p className="eyebrow">The Journal</p>
-      <h1 className="mt-3 font-display text-6xl leading-[0.95] tracking-tight md:text-8xl">The Journal — Travel Stories and Guides</h1>
+      <h1 className="mt-3 font-display text-6xl leading-[0.95] tracking-tight md:text-8xl">The Journal - Travel Stories and Guides</h1>
 
       {first && (
         <Link to="/journal/$slug" params={{ slug: first.slug }} className="mt-16 grid gap-10 border-t border-border pt-10 md:grid-cols-12">

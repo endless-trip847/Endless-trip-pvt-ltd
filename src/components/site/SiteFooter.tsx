@@ -14,7 +14,7 @@ export function SiteFooter() {
             loading="lazy"
           />
           <p className="mt-4 max-w-md text-foreground/70">
-            India's most-loved travel company. Honeymoons, family vacations, group tours and bespoke journeys — designed by Indians, for Indians, since 2011.
+            India's most-loved travel company. Honeymoons, family vacations, group tours and bespoke journeys - designed by Indians, for Indians, since 2011.
           </p>
           <a
             href="https://wa.me/917285064444"

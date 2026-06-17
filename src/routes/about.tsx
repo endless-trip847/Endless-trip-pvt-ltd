@@ -6,9 +6,9 @@ const SITE = "https://endless-holidays.lovable.app";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Endless Trips — India's Travel Atelier Since 2011" },
+      { title: "About Endless Trips - India's Travel Atelier Since 2011" },
       { name: "description", content: "Founded in Ahmedabad, Endless Trips has crafted holidays for 12,000+ Indian travellers across 75+ countries. Meet the team behind the journeys." },
-      { property: "og:title", content: "About Endless Trips — India's Travel Atelier Since 2011" },
+      { property: "og:title", content: "About Endless Trips - India's Travel Atelier Since 2011" },
       { property: "og:description", content: "Founded in Ahmedabad, Endless Trips has crafted holidays for 12,000+ Indian travellers across 75+ countries. Meet the team behind the journeys." },
       { property: "og:url", content: `${SITE}/about` },
       { property: "og:type", content: "website" },
@@ -24,7 +24,7 @@ function AboutPage() {
       <section className="mx-auto max-w-[1400px] px-6 pt-20 pb-12 md:px-10 md:pt-28">
         <p className="eyebrow">Colophon</p>
         <h1 className="mt-4 max-w-5xl font-display text-6xl leading-[0.95] tracking-tight md:text-[8rem] text-balance">
-          About Endless Trips — Curating Journeys for the Indian Traveller
+          About Endless Trips - Curating Journeys for the Indian Traveller
         </h1>
       </section>
 
@@ -36,9 +36,9 @@ function AboutPage() {
           <p className="eyebrow">Our story</p>
           <h2 className="mt-3 font-display text-4xl md:text-5xl">From Ahmedabad to the world.</h2>
           <div className="mt-6 space-y-5 text-lg leading-relaxed text-foreground/80">
-            <p>Endless Trips Pvt. Ltd. began in 2011 with a small office, a single rotary phone, and one belief — that an Indian traveller deserves the same care abroad as at home.</p>
+            <p>Endless Trips Pvt. Ltd. began in 2011 with a small office, a single rotary phone, and one belief - that an Indian traveller deserves the same care abroad as at home.</p>
             <p>Two decades later we have curated journeys for over twelve thousand families across more than seventy-five countries, with deep specialisation in Goa, Kashmir, Ladakh, Dubai, Bali and Switzerland.</p>
-            <p>Every itinerary is still hand-built. Not by an algorithm — by an advisor who has walked the streets, tasted the food, and slept in the rooms.</p>
+            <p>Every itinerary is still hand-built. Not by an algorithm - by an advisor who has walked the streets, tasted the food, and slept in the rooms.</p>
           </div>
         </div>
       </section>

@@ -12,10 +12,10 @@ const SITE = "https://endless-holidays.lovable.app";
 export const Route = createFileRoute("/packages")({
   head: () => ({
     meta: [
-      { title: "Holiday Packages — Custom Itineraries from India" },
-      { name: "description", content: "Browse 45+ handcrafted holiday packages from India — Kashmir, Ladakh, Goa, Bali, Dubai, Switzerland, Japan and more. Starting ₹7,500." },
-      { property: "og:title", content: "Holiday Packages — Custom Itineraries from India" },
-      { property: "og:description", content: "Browse 45+ handcrafted holiday packages from India — Kashmir, Ladakh, Goa, Bali, Dubai, Switzerland, Japan and more. Starting ₹7,500." },
+      { title: "Holiday Packages - Custom Itineraries from India" },
+      { name: "description", content: "Browse 45+ handcrafted holiday packages from India - Kashmir, Ladakh, Goa, Bali, Dubai, Switzerland, Japan and more. Starting ₹7,500." },
+      { property: "og:title", content: "Holiday Packages - Custom Itineraries from India" },
+      { property: "og:description", content: "Browse 45+ handcrafted holiday packages from India - Kashmir, Ladakh, Goa, Bali, Dubai, Switzerland, Japan and more. Starting ₹7,500." },
       { property: "og:url", content: `${SITE}/packages` },
       { property: "og:type", content: "website" },
     ],
@@ -43,10 +43,10 @@ function PackagesPage() {
       <span className="eyebrow">All Holiday Packages</span>
       <div className="mt-3 gold-rule" />
       <h1 className="mt-5 max-w-4xl font-display text-5xl font-semibold leading-[0.95] tracking-tight text-royal-deep md:text-7xl text-balance">
-        Holiday Packages — Custom Itineraries for Every Traveller
+        Holiday Packages - Custom Itineraries for Every Traveller
       </h1>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-        45+ all-inclusive packages — hotels, flights, sightseeing, transfers and Indian meals included. Every detail customizable.
+        45+ all-inclusive packages - hotels, flights, sightseeing, transfers and Indian meals included. Every detail customizable.
       </p>
 
       <div className="mt-10 flex flex-wrap items-center gap-2 rounded-full bg-white p-1.5 shadow-soft md:w-fit">

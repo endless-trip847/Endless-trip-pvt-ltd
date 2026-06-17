@@ -13,7 +13,7 @@ export const Route = createFileRoute("/packages/$slug")({
     if (!loaderData) return { meta: [{ title: "Package | Endless Trips" }] };
     const p = loaderData.pkg;
     const url = `${SITE}/packages/${params.slug}`;
-    const shortTitle = `${p.title} — ${p.days}D/${p.nights}N | Endless Trips`;
+    const shortTitle = `${p.title} - ${p.days}D/${p.nights}N | Endless Trips`;
     const title = shortTitle.length <= 60 ? shortTitle : `${p.title} | Endless Trips`.slice(0, 60);
     const desc = `${p.title}: ${p.days} days in ${p.destination} from ₹${p.price.toLocaleString("en-IN")}. Customisable, veg-friendly, made for Indian travellers.`;
     return {
