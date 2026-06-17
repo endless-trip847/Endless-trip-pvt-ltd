@@ -9,9 +9,9 @@ const SITE = "https://endless-holidays.lovable.app";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Endless Trips — Bespoke Holiday Packages from India" },
+      { title: "Endless Trips - Bespoke Holiday Packages from India" },
       { name: "description", content: "India's most-loved travel company. Bespoke holiday packages to Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland & 75+ countries. EMI options. 24×7 support." },
-      { property: "og:title", content: "Endless Trips — Bespoke Holiday Packages from India" },
+      { property: "og:title", content: "Endless Trips - Bespoke Holiday Packages from India" },
       { property: "og:description", content: "India's most-loved travel company. Bespoke holiday packages to Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland & 75+ countries. EMI options. 24×7 support." },
       { property: "og:url", content: `${SITE}/` },
       { property: "og:type", content: "website" },
@@ -64,11 +64,11 @@ function HomePage() {
             <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Trusted by 12,000+ Indian travellers
           </span>
           <h1 className="reveal mt-6 text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.98] tracking-tight text-white text-balance">
-            Endless Trips — Bespoke Holiday<br />
+            Endless Trips - Bespoke Holiday<br />
             <span className="text-white/90">Packages from India.</span>
           </h1>
           <p className="reveal mt-5 max-w-xl text-lg text-white/90" style={{ animationDelay: "120ms" }}>
-            Discover hand-picked stays and experiences across India and the world — designed for the way Indians travel.
+            Discover hand-picked stays and experiences across India and the world - designed for the way Indians travel.
           </p>
 
           {/* Airbnb-style pill search */}
@@ -183,7 +183,7 @@ function HomePage() {
               Tell us your dream. We'll handle every detail.
             </h2>
             <p className="mt-4 max-w-md text-foreground/70">
-              Free consultation. Honest advice. A travel plan in 24 hours — no pressure, ever. Veg & Jain meals, Indian guides abroad, EMI options included.
+              Free consultation. Honest advice. A travel plan in 24 hours - no pressure, ever. Veg & Jain meals, Indian guides abroad, EMI options included.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/contact" className="rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white hover:bg-rausch-deep">
@@ -212,9 +212,9 @@ function HomePage() {
         <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">What travellers are saying</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {[
-            { n: "Priya & Rohan", c: "Ahmedabad", t: "Bali Honeymoon", q: "Every detail was perfect — the villa, the candle-lit dinner, even the spa surprise." },
+            { n: "Priya & Rohan", c: "Ahmedabad", t: "Bali Honeymoon", q: "Every detail was perfect - the villa, the candle-lit dinner, even the spa surprise." },
             { n: "The Mehta Family", c: "Mumbai", t: "Switzerland 9N", q: "Travelling with parents and kids was a breeze. Indian meals every day, comfortable pace." },
-            { n: "Anjali Sharma", c: "Pune", t: "Kashmir 6N", q: "From Srinagar shikara rides to Gulmarg gondola — worth every rupee." },
+            { n: "Anjali Sharma", c: "Pune", t: "Kashmir 6N", q: "From Srinagar shikara rides to Gulmarg gondola - worth every rupee." },
           ].map((t) => (
             <div key={t.n} className="rounded-2xl border border-border bg-white p-7 transition hover:shadow-luxe">
               <div className="flex gap-0.5 text-primary">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>

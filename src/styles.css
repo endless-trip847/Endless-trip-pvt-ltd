@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   ENDLESS TRIPS — Indian Luxury Travel Design System
+   ENDLESS TRIPS - Indian Luxury Travel Design System
    Royal Indigo · Imperial Gold · Saffron · Ivory
    ============================================================ */
 
@@ -64,7 +64,7 @@
 }
 
 :root {
-  /* Airbnb-inspired palette — Rausch coral, warm neutrals, deep ink */
+  /* Airbnb-inspired palette - Rausch coral, warm neutrals, deep ink */
   --rausch: oklch(0.64 0.22 18);          /* Airbnb signature coral red */
   --rausch-deep: oklch(0.55 0.23 20);     /* hover/darker coral */
   --rausch-soft: oklch(0.92 0.06 18);     /* coral tint */

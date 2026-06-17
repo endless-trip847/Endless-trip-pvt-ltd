@@ -10,9 +10,9 @@ const SITE = "https://endless-holidays.lovable.app";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Endless Trips — Plan Your Custom Holiday" },
+      { title: "Contact Endless Trips - Plan Your Custom Holiday" },
       { name: "description", content: "Tell us where you'd like to go. Our travel designers will craft a personalised itinerary within 24 hours. WhatsApp +91 72850 64444." },
-      { property: "og:title", content: "Contact Endless Trips — Plan Your Custom Holiday" },
+      { property: "og:title", content: "Contact Endless Trips - Plan Your Custom Holiday" },
       { property: "og:description", content: "Tell us where you'd like to go. Our travel designers will craft a personalised itinerary within 24 hours. WhatsApp +91 72850 64444." },
       { property: "og:url", content: `${SITE}/contact` },
       { property: "og:type", content: "website" },
@@ -45,7 +45,7 @@ function ContactPage() {
     try {
       const r = await submit({ data: payload });
       if (r.ok) {
-        toast.success("Thank you — we'll be in touch within 24 hours.");
+        toast.success("Thank you - we'll be in touch within 24 hours.");
         (e.target as HTMLFormElement).reset();
       } else {
         toast.error(r.error || "Something went wrong");
@@ -63,16 +63,16 @@ function ContactPage() {
         <aside className="md:col-span-5">
           <p className="eyebrow">Correspondence</p>
           <h1 className="mt-3 font-display text-6xl leading-[0.95] tracking-tight md:text-8xl">
-            Contact Endless Trips — Plan Your Next Journey
+            Contact Endless Trips - Plan Your Next Journey
           </h1>
           <p className="mt-6 max-w-md text-lg text-muted-foreground">
-            Share a few details and one of our travel designers will respond — usually within a few hours, always within a day.
+            Share a few details and one of our travel designers will respond - usually within a few hours, always within a day.
           </p>
           <dl className="mt-12 space-y-6 border-t border-border pt-8">
             <Item k="Phone & WhatsApp" v="+91 72850 64444" href="tel:+917285064444" />
             <Item k="Email" v="sales@endlesstrips.in" href="mailto:sales@endlesstrips.in" />
             <Item k="Studio" v="Ahmedabad, Gujarat, India" />
-            <Item k="Hours" v="Mon — Sat · 10:00 to 19:30 IST" />
+            <Item k="Hours" v="Mon - Sat · 10:00 to 19:30 IST" />
           </dl>
         </aside>
 

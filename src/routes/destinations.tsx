@@ -6,10 +6,10 @@ const SITE = "https://endless-holidays.lovable.app";
 export const Route = createFileRoute("/destinations")({
   head: () => ({
     meta: [
-      { title: "Destinations — Curated Escapes for Indian Travellers" },
-      { name: "description", content: "From Kashmir's meadows to Bali's beaches — explore every destination Endless Trips designs for Indian travellers." },
-      { property: "og:title", content: "Destinations — Curated Escapes for Indian Travellers" },
-      { property: "og:description", content: "From Kashmir's meadows to Bali's beaches — explore every destination Endless Trips designs for Indian travellers." },
+      { title: "Destinations - Curated Escapes for Indian Travellers" },
+      { name: "description", content: "From Kashmir's meadows to Bali's beaches - explore every destination Endless Trips designs for Indian travellers." },
+      { property: "og:title", content: "Destinations - Curated Escapes for Indian Travellers" },
+      { property: "og:description", content: "From Kashmir's meadows to Bali's beaches - explore every destination Endless Trips designs for Indian travellers." },
       { property: "og:url", content: `${SITE}/destinations` },
       { property: "og:type", content: "website" },
     ],
@@ -28,10 +28,10 @@ function DestinationsPage() {
       <span className="eyebrow">An Atlas of Wonders</span>
       <div className="mt-3 gold-rule" />
       <h1 className="mt-5 font-display text-5xl font-semibold leading-[0.95] tracking-tight text-royal-deep md:text-7xl text-balance">
-        Our Destinations — Hand-picked Escapes Across the World
+        Our Destinations - Hand-picked Escapes Across the World
       </h1>
       <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-        From Himalayan retreats to European castles — every destination, lovingly curated for Indian travellers.
+        From Himalayan retreats to European castles - every destination, lovingly curated for Indian travellers.
       </p>
       <Group title="Within India" items={india} />
       <Group title="Across the world" items={world} />

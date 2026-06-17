@@ -75,7 +75,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Endless Trips — Bespoke India & World Holidays" },
+      { title: "Endless Trips - Bespoke India & World Holidays" },
       { name: "description", content: "Handcrafted international and domestic holiday packages from India. 20+ years curating Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland and more." },
       { name: "author", content: "Endless Trips Pvt. Ltd." },
       { name: "keywords", content: "India travel agency, international tour packages India, Kashmir tour, Ladakh package, Dubai Bali honeymoon, Switzerland tour from India, Endless Trips" },
