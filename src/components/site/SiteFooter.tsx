@@ -7,7 +7,12 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border bg-secondary text-foreground">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-16 md:grid-cols-12 md:px-10">
         <div className="md:col-span-5">
-          <p className="text-2xl font-bold text-primary">endlesstrips</p>
+          <img
+            src={logoAsset.url}
+            alt="Endless Trips"
+            className="h-10 w-auto object-contain"
+            loading="lazy"
+          />
           <p className="mt-4 max-w-md text-foreground/70">
             India's most-loved travel company. Honeymoons, family vacations, group tours and bespoke journeys — designed by Indians, for Indians, since 2011.
           </p>
