@@ -1,86 +1,75 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Globe, Search } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/logo.webp.asset.json";
 
 const links = [
-  { to: "/destinations", label: "Stays" },
+  { to: "/destinations", label: "Destinations" },
   { to: "/packages", label: "Experiences" },
   { to: "/journal", label: "Journal" },
-  { to: "/about", label: "About" },
+  { to: "/about", label: "Our story" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-6 py-4 md:px-10">
-        <Link to="/" className="flex items-center">
-          <img
-            src={logoAsset.url}
-            alt="Endless Trips"
-            className="h-10 w-auto object-contain"
-            loading="eager"
-          />
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
+      <div className="mx-auto flex min-h-[72px] max-w-[1400px] items-center justify-between gap-5 px-5 md:px-10">
+        <Link to="/" aria-label="Endless Trips home" onClick={() => setOpen(false)} className="flex shrink-0 items-center">
+          <img src={logoAsset.url} alt="Endless Trips" className="h-10 w-auto object-contain" loading="eager" />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {links.map((l) => (
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
+          {links.map((link) => (
             <Link
-              key={l.to}
-              to={l.to}
-              className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
+              key={link.to}
+              to={link.to}
+              className="py-2 text-sm font-medium text-foreground/75 transition-colors hover:text-primary"
+              activeProps={{ className: "py-2 text-sm font-semibold text-primary" }}
             >
-              {l.label}
+              {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-1 md:flex">
-          <Link to="/contact" className="rounded-full px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted">
-            List your trip
-          </Link>
-          <button className="rounded-full p-2.5 hover:bg-muted" aria-label="Language">
-            <Globe className="h-4 w-4" />
-          </button>
-          <Link
-            to="/contact"
-            className="ml-1 inline-flex items-center gap-2 rounded-full border border-border bg-white px-2 py-1.5 shadow-soft hover:shadow-luxe"
-          >
-            <Menu className="h-4 w-4" />
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-foreground text-white text-xs font-semibold">ET</span>
-          </Link>
+        <div className="hidden md:block">
+          <Button asChild className="h-11 rounded-full px-5">
+            <Link to="/contact">Plan a trip</Link>
+          </Button>
         </div>
 
-        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className="md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
           {open ? <X /> : <Menu />}
-        </button>
+        </Button>
       </div>
 
       {open && (
-        <div className="border-t border-border bg-white md:hidden">
-          <nav className="flex flex-col px-6 py-4">
-            {links.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                onClick={() => setOpen(false)}
-                className="py-3 text-lg font-semibold text-foreground"
-              >
-                {l.label}
-              </Link>
-            ))}
+        <nav aria-label="Mobile navigation" className="border-t border-border bg-background px-5 py-3 md:hidden">
+          {links.map((link) => (
             <Link
-              to="/contact"
+              key={link.to}
+              to={link.to}
               onClick={() => setOpen(false)}
-              className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white"
+              className="block border-b border-border/70 py-3.5 text-base font-medium text-foreground last:border-0"
             >
-              <Search className="h-4 w-4" /> Plan my trip
+              {link.label}
             </Link>
-          </nav>
-        </div>
+          ))}
+          <Button asChild className="mt-3 h-11 w-full rounded-full">
+            <Link to="/contact" onClick={() => setOpen(false)}>Plan a trip</Link>
+          </Button>
+        </nav>
       )}
     </header>
   );
