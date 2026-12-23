@@ -23,8 +23,9 @@ try {
   const siteEvents = await server.ssrLoadModule("/src/lib/site-events.ts");
   const turnstile = await server.ssrLoadModule("/src/lib/turnstile.ts");
 
-  assert.equal(site.canonicalUrl("/"), `${site.SITE.url}/`);
-  assert.equal(site.canonicalUrl("/about"), `${site.SITE.url}/about`);
+  assert.equal(site.SITE.url, "https://endlesstrips.in");
+  assert.equal(site.canonicalUrl("/"), "https://endlesstrips.in/");
+  assert.equal(site.canonicalUrl("/about"), "https://endlesstrips.in/about");
 
   const head = site.pageHead({
     title: "About",
@@ -175,9 +176,10 @@ try {
 
   assert.equal(sitemap.escapeXml(`https://example.com/journal/a&b<c>`), "https://example.com/journal/a&amp;b&lt;c&gt;");
   const sitemapXml = sitemap.buildSitemapXml();
-  assert.match(sitemapXml, /\/journeys\/honeymoon/);
-  assert.match(sitemapXml, /\/privacy/);
-  assert.match(sitemapXml, /\/destinations\/kashmir/);
+  assert.match(sitemapXml, /https:\/\/endlesstrips\.in\/journeys\/honeymoon/);
+  assert.match(sitemapXml, /https:\/\/endlesstrips\.in\/privacy/);
+  assert.match(sitemapXml, /https:\/\/endlesstrips\.in\/destinations\/kashmir/);
+  assert.doesNotMatch(sitemapXml, /endless-holidays\.lovable\.app/);
 
   inquiryLimit.resetInquiryLimit();
   for (let i = 0; i < 5; i += 1) {

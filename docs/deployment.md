@@ -45,14 +45,13 @@ Never force-push.
 
 ## Domain notes
 
-- Canonical URLs currently come from `SITE.url` in `src/lib/site.ts`, which is `https://endless-holidays.lovable.app`.
-- `endless-trips.in` did not resolve during the last check.
-- `endlesstrips.in` is a separate live site. This repository is not that deployment.
-- Change `SITE.url` in one place when the production host for this app is decided. Sitemap and page heads follow that value.
+- Canonical URLs come from `SITE.url` in `src/lib/site.ts`, which is `https://endlesstrips.in`.
+- Sitemap, robots.txt, and page heads follow that value.
+- Change `SITE.url` in one place if the production host changes.
 
 ## Vercel
 
-This app is not currently deployed from this repository to Vercel. If a custom domain is later pointed at Vercel, connect that host to the intended GitHub repository and branch, set the same environment variables, and update `SITE.url`. Do not assume the current Vercel project is serving this TanStack Start app.
+The existing Vercel project `endless-trip-pvt-ltd` serves this app. Production branch is `ayush-version`. Framework preset is TanStack Start. The live host is `https://endlesstrips.in`.
 
 ## After deploy
 

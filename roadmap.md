@@ -21,6 +21,6 @@
 - [ ] Package itineraries: all 45 rows have `itinerary = []` (old Lovable export too) → pages show a generic template. Need real day-by-day content
 - [x] Mobile polish on DestinationExplorer pins: larger touch targets, tap no longer opens+closes, card stays open so its link is reachable, card sits below the map on phones
 - [x] Sitemap includes country + journal URLs
-- [ ] Sitemap `BASE_URL` still `endless-holidays.lovable.app`: switch once the production domain is decided
+- [x] Sitemap and canonical URLs use `https://endlesstrips.in`
 - [ ] `npx eslint src` → ~500 Prettier-only errors; run `npx prettier --write src` in a dedicated formatting commit
 - [ ] Pause old Lovable Supabase only after sign-off

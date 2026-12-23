@@ -18,12 +18,16 @@ dist-ssr
 
 # Secrets and local backups
 .env
+.env.local
 .env.lovable.bak
 supabase/.temp/
 
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+
+# Vercel
+.vercel
 
 # Editor directories and files
 .vscode/*

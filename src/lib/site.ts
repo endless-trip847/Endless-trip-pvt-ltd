@@ -2,14 +2,14 @@
  * Site identity module.
  *
  * Callers learn one interface: canonical URLs, contact facts, and page-head
- * metadata. The Lovable preview host, phone formatting, and JSON-LD shape stay
+ * metadata. The production host, phone formatting, and JSON-LD shape stay
  * inside this module so a domain or contact change happens in one place.
  */
 
 export const SITE = {
   name: "Endless Trips",
   legalName: "Endless Trips Pvt. Ltd.",
-  url: "https://endless-holidays.lovable.app",
+  url: "https://endlesstrips.in",
   phoneDisplay: "+91 72850 64444",
   phoneTel: "+917285064444",
   email: "sales@endlesstrips.in",
