@@ -50,4 +50,4 @@ TanStack server functions.
 
 ## Tests
 
-`npm test` covers `site`, `inquiry`, and `journal`.
+`npm test` covers `site`, `inquiry`, `journal`, and (via data modules loaded in the same run) countries, country pages, map explorer, and place guides. Sitemap generation is exercised at deploy time and by loading `buildSitemapXml` in the app route.

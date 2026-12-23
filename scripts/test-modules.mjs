@@ -13,6 +13,7 @@ try {
   const inquiry = await server.ssrLoadModule("/src/lib/inquiry.ts");
   const journal = await server.ssrLoadModule("/src/lib/journal.ts");
   const maps = await server.ssrLoadModule("/src/data/map-explorer.ts");
+  const places = await server.ssrLoadModule("/src/data/place-guides.ts");
 
   assert.equal(site.canonicalUrl("/"), `${site.SITE.url}/`);
   assert.equal(site.canonicalUrl("/about"), `${site.SITE.url}/about`);
@@ -107,6 +108,12 @@ try {
   assert.equal(paris?.country?.slug, "france");
   assert.equal(maps.listMapRegions().length, 6);
   assert.equal(maps.getMapRegion("unknown").id, "europe");
+
+  const italyGuide = places.getPlaceGuide("italy");
+  assert.ok(italyGuide);
+  assert.match(italyGuide.map, /italy\.svg$/);
+  assert.ok(italyGuide.places.some((place) => place.slug === "rome"));
+  assert.equal(places.getPlaceGuide("not-a-country"), undefined);
 
   console.log("module interface tests passed");
 } finally {

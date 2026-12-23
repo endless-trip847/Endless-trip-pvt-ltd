@@ -2,6 +2,8 @@
 
 Read [README.md](README.md) first, then [docs/architecture.md](docs/architecture.md).
 
+Setup, environment variables, deployment, and contribution rules live in [docs/setup.md](docs/setup.md), [docs/environment.md](docs/environment.md), [docs/deployment.md](docs/deployment.md), and [docs/contributing.md](docs/contributing.md). Per-folder interfaces are in `src/lib/README.md`, `src/data/README.md`, `src/routes/README.md`, and `src/components/site/README.md`.
+
 ## How to work in this repo
 
 - Start the app with `npm run dev` and use `http://localhost:8080/`.
@@ -9,7 +11,8 @@ Read [README.md](README.md) first, then [docs/architecture.md](docs/architecture
 - Call a module interface. Do not reimplement grouping, inquiry validation, journal HTML, sitemap XML, or country-page assembly in a route.
 - Keep imports at the top of each file.
 - Do not commit secrets.
-- Do not push to `main`. The working branch for this redesign is `ayush-version`.
+- Do not push to `main`. The working branch for this redesign is `ayush-version`. Do not push until a maintainer or the parent agent asks after review.
+- Do not commit `.env`, `.env.lovable.bak`, or `supabase/.temp`.
 
 ## Where behaviour lives
 
@@ -27,4 +30,4 @@ Read [README.md](README.md) first, then [docs/architecture.md](docs/architecture
 
 ## Verification
 
-After a behaviour change, run `npm test` and `npm run typecheck`. After a UI change, open the affected route in the browser and exercise the interaction, not only the first paint.
+After a behaviour change, run `npm test` and `npm run typecheck`. After a UI change, smoke-test `/`, `/destinations`, `/destinations/italy`, `/contact`, and `/journal` on `http://localhost:8080/` and exercise the interaction, not only the first paint.
