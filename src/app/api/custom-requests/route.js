@@ -1,4 +1,5 @@
 import { pool } from "@/lib/db";
+import { logToPostHog } from "@/lib/posthog-logs";
 
 /* =====================================================
    POST /api/custom-requests
@@ -48,12 +49,21 @@ export async function POST(req) {
       ]
     );
 
+    logToPostHog("INFO", "custom package request saved", {
+      route: "/api/custom-requests",
+    });
+
     return Response.json({
       success: true,
       message: "Request submitted successfully",
     });
   } catch (error) {
     console.error("POST custom request error:", error);
+    logToPostHog("ERROR", "custom package request failed", {
+      route: "/api/custom-requests",
+      error_type: error?.name,
+      error_code: error?.code,
+    });
     return Response.json(
       { success: false, message: "Failed to submit request" },
       { status: 500 }

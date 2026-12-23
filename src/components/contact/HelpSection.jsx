@@ -2,6 +2,7 @@
 import { FaHeadset, FaCalendarCheck, FaQuestionCircle } from "react-icons/fa";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import posthog from "posthog-js";
 
 export default function HelpSection() {
   // Smooth scroll handler
@@ -101,6 +102,7 @@ export default function HelpSection() {
               {card.isLink && (
                 <a
                   href={card.link}
+                  onClick={() => posthog.capture("support_call_clicked")}
                   className="group inline-block text-[#FD8513] font-semibold hover:text-blue-600 transition-colors duration-300"
                 >
                   {card.linkText}

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import posthog from "posthog-js";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -24,6 +25,8 @@ export default function ContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    let statusCode;
+
     try {
       const res = await fetch("/api/custom-requests", {
         method: "POST",
@@ -42,6 +45,7 @@ export default function ContactForm() {
         }),
       });
 
+      statusCode = res.status;
       const data = await res.json();
 
       if (!res.ok) {
@@ -49,6 +53,16 @@ export default function ContactForm() {
       }
 
       setSuccess(true);
+
+      // Only fixed-choice and numeric fields: the free-text fields can hold PII
+      posthog.capture("custom_package_requested", {
+        budget: formData.budget,
+        travelers: Number(formData.travelers) || null,
+        has_destination: Boolean(formData.destination),
+        has_travel_date: Boolean(formData.travelDates),
+        has_phone: Boolean(formData.phone),
+        has_details: Boolean(formData.details),
+      });
 
       setFormData({
         fullName: "",
@@ -64,6 +78,9 @@ export default function ContactForm() {
       setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error(error);
+      posthog.capture("custom_package_request_failed", {
+        status_code: statusCode,
+      });
       alert("Failed to submit request. Please try again.");
     }
   };
