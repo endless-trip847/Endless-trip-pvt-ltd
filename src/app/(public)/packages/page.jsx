@@ -8,6 +8,7 @@ import { packagesData } from "../../data/data.js";
 // import { packagesData } from "@/data/data";
 import Image from "next/image";
 import Link from "next/link";
+import posthog from "posthog-js";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
@@ -441,6 +442,12 @@ const page = () => {
               <button
                 onClick={() => {
                   setAppliedFilters(draftFilters);
+                  posthog.capture("package_filters_applied", {
+                    destination: draftFilters.destination,
+                    package_type: draftFilters.type,
+                    duration: draftFilters.duration,
+                    max_price: draftFilters.maxPrice,
+                  });
                   document
                     .getElementById("packageContainer")
                     ?.scrollIntoView({ behavior: "smooth" });
@@ -472,12 +479,14 @@ const page = () => {
 
                 <select
                   value={appliedFilters.sort}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const sort = e.target.value;
                     setAppliedFilters((prev) => ({
                       ...prev,
-                      sort: e.target.value,
-                    }))
-                  }
+                      sort,
+                    }));
+                    posthog.capture("packages_sorted", { sort });
+                  }}
                   className="
         border border-gray-300 
         rounded-lg 
@@ -504,7 +513,20 @@ const page = () => {
             {/* Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
               {filteredPackages.map((pkg, index) => (
-                <Link key={pkg.id} href={`/packages/${pkg.id}`}>
+                <Link
+                  key={pkg.id}
+                  href={`/packages/${pkg.id}`}
+                  onClick={() =>
+                    posthog.capture("package_selected", {
+                      package_id: pkg.id,
+                      package_title: pkg.title,
+                      package_type: pkg.package_type,
+                      price: Number(pkg.price),
+                      position: index + 1,
+                      source: "listing",
+                    })
+                  }
+                >
                   <motion.div
                     key={pkg.id}
                     initial={{ opacity: 0, y: 30 }}

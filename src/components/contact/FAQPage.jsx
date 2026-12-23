@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import posthog from "posthog-js";
 
 const faqData = [
   {
@@ -40,6 +41,13 @@ export default function FAQPage() {
   const [openIndex, setOpenIndex] = useState({});
 
   const toggleItem = (s, i) => {
+    if (!openIndex[`${s}-${i}`]) {
+      posthog.capture("faq_question_expanded", {
+        faq_section: faqData[s].title,
+        faq_question: faqData[s].items[i],
+      });
+    }
+
     setOpenIndex((prev) => ({
       ...prev,
       [`${s}-${i}`]: !prev[`${s}-${i}`],

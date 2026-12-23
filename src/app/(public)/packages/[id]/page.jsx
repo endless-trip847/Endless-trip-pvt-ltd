@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import posthog from "posthog-js";
 
 export default function PackageDetails({ params }) {
   const { id } = React.use(params);
@@ -28,6 +29,12 @@ export default function PackageDetails({ params }) {
       message: formData.get("message"),
     };
 
+    const inquiryProperties = {
+      package_id: basic.id,
+      package_title: basic.title,
+      price: Number(basic.price),
+    };
+
     try {
       const res = await fetch("/api/inquiry", {
         method: "POST",
@@ -39,9 +46,16 @@ export default function PackageDetails({ params }) {
       setInquiryStatus(json);
 
       if (json.success) {
+        posthog.capture("package_inquiry_submitted", inquiryProperties);
         e.target.reset();
+      } else {
+        posthog.capture("package_inquiry_failed", {
+          ...inquiryProperties,
+          status_code: res.status,
+        });
       }
     } catch (error) {
+      posthog.capture("package_inquiry_failed", inquiryProperties);
       setInquiryStatus({
         success: false,
         message: "Something went wrong. Please try again.",
@@ -49,6 +63,17 @@ export default function PackageDetails({ params }) {
     } finally {
       setInquiryLoading(false);
     }
+  }
+
+  // Fires when a top-level section is opened; nested day toggles are ignored
+  function handleSectionToggle(e, section) {
+    if (e.target !== e.currentTarget || !e.currentTarget.open) return;
+
+    posthog.capture("package_section_expanded", {
+      package_id: packageData.basic.id,
+      package_title: packageData.basic.title,
+      section,
+    });
   }
 
   // const packageData = packagesData.find((pkg) => pkg.id === Number(id));
@@ -119,7 +144,18 @@ export default function PackageDetails({ params }) {
 
           <p className="text-gray-500 mb-12">{pkg.location}</p>
 
-          <Link href={`/packages/${pkg.id}`}>
+          <Link
+            href={`/packages/${pkg.id}`}
+            onClick={() =>
+              posthog.capture("package_selected", {
+                package_id: pkg.id,
+                package_title: pkg.title,
+                package_type: pkg.package_type,
+                price: Number(pkg.price),
+                source: "related",
+              })
+            }
+          >
             <button className="w-full border-2 border-purple-700 text-purple-700 py-2 rounded-full font-semibold hover:bg-purple-700 hover:text-white transition">
               View Details
             </button>
@@ -304,7 +340,10 @@ export default function PackageDetails({ params }) {
 
               <div className="space-y-4">
                 {/* ================= DAILY ITINERARY ================= */}
-                <details className="group rounded-xl border bg-white overflow-hidden">
+                <details
+                  className="group rounded-xl border bg-white overflow-hidden"
+                  onToggle={(e) => handleSectionToggle(e, "itinerary")}
+                >
                   <summary className="flex items-center justify-between px-6 py-4 cursor-pointer font-semibold text-[#421c58] group-open:bg-[#f7f4fb]">
                     <span className="flex items-center gap-3">
                       <i className="fas fa-route text-[#421c58]"></i>
@@ -340,7 +379,10 @@ export default function PackageDetails({ params }) {
                 </details>
 
                 {/* ================= INCLUSIONS ================= */}
-                <details className="group rounded-xl border bg-white overflow-hidden">
+                <details
+                  className="group rounded-xl border bg-white overflow-hidden"
+                  onToggle={(e) => handleSectionToggle(e, "inclusions")}
+                >
                   <summary className="flex items-center justify-between px-6 py-4 cursor-pointer font-semibold text-[#421c58]  group-open:bg-[#f7f4fb]">
                     <span className="flex items-center gap-3">
                       <i className="fas fa-plus-circle text-[#421c58]"></i>
@@ -360,7 +402,10 @@ export default function PackageDetails({ params }) {
                 </details>
 
                 {/* ================= EXCLUSIONS ================= */}
-                <details className="group rounded-xl border bg-white overflow-hidden">
+                <details
+                  className="group rounded-xl border bg-white overflow-hidden"
+                  onToggle={(e) => handleSectionToggle(e, "exclusions")}
+                >
                   <summary className="flex items-center justify-between px-6 py-4 cursor-pointer font-semibold text-gray-800  group-open:bg-[#f7f4fb]">
                     <span className="flex items-center gap-3">
                       <i className="fas fa-minus-circle text-[#421c58]"></i>
@@ -380,7 +425,10 @@ export default function PackageDetails({ params }) {
                 </details>
 
                 {/* ================= TERMS & CONDITIONS ================= */}
-                <details className="group rounded-xl border bg-white overflow-hidden">
+                <details
+                  className="group rounded-xl border bg-white overflow-hidden"
+                  onToggle={(e) => handleSectionToggle(e, "terms_conditions")}
+                >
                   <summary className="flex items-center justify-between px-6 py-4 cursor-pointer font-semibold text-gray-800  group-open:bg-[#f7f4fb]">
                     <span className="flex items-center gap-3">
                       <i className="fas fa-file-contract text-[#421c58]"></i>

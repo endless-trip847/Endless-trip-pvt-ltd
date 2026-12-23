@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import posthog from "posthog-js";
 
 export default function RequestItem({
   data,
@@ -36,8 +37,9 @@ export default function RequestItem({
         `}
       >
         <div className="font-semibold text-gray-800">
-          Request from <span className="text-primary">{data.name}</span> for{" "}
-          <span className="font-bold">{data.destination}</span>
+          Request from{" "}
+          <span className="text-primary ph-no-capture">{data.name}</span> for{" "}
+          <span className="font-bold ph-no-capture">{data.destination}</span>
         </div>
 
         <div className="flex items-center gap-4">
@@ -85,7 +87,7 @@ export default function RequestItem({
           `}
         >
           {/* LEFT */}
-          <div className="space-y-2">
+          <div className="space-y-2 ph-no-capture">
             <p>
               <strong>Contact Name:</strong> {data.name}
             </p>
@@ -124,7 +126,7 @@ export default function RequestItem({
           <div className="md:col-span-2 h-px bg-gray-200" />
 
           {/* MESSAGE */}
-          <div className="md:col-span-2">
+          <div className="md:col-span-2 ph-no-capture">
             <p className="font-semibold mb-1">Message:</p>
             <p className="italic text-gray-600">{data.message}</p>
           </div>
@@ -165,6 +167,11 @@ export default function RequestItem({
                   // ✅ update UI ONLY after success
                   setCurrentStatus(selectedStatus);
                   onStatusUpdated?.(data.id, selectedStatus);
+                  posthog.capture("custom_request_status_updated", {
+                    request_id: data.id,
+                    previous_status: currentStatus,
+                    new_status: selectedStatus,
+                  });
                 } catch {
                   alert("Failed to update status");
                 } finally {

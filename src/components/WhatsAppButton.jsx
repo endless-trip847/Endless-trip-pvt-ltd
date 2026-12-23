@@ -1,6 +1,7 @@
 "use client";
 
 import { FaWhatsapp } from "react-icons/fa";
+import posthog from "posthog-js";
 
 export default function WhatsAppButton() {
   return (
@@ -9,6 +10,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
+      onClick={() => posthog.capture("whatsapp_chat_clicked")}
       className="
         fixed bottom-6 right-6
         bg-[#25D366] text-white

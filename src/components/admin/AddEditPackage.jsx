@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import {} from "react";
+import posthog from "posthog-js";
 
 import BasicInfoAndOverview from "./BasicInfoAndOverview";
 import AddEditPackageAccordion from "./AddEditPackageAccordion";
@@ -220,6 +221,15 @@ export default function AddEditPackage() {
       }
 
       setSuccess(true);
+      posthog.capture("package_saved", {
+        is_new: !isEditMode,
+        package_id: isEditMode ? Number(id) : undefined,
+        package_type: form.packageType,
+        price: Number(form.price),
+        days: Number(form.days),
+        itinerary_day_count: form.itinerary.length,
+        image_uploaded: Boolean(imageFile),
+      });
     } catch (err) {
       setError(err.message);
     } finally {

@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { logToPostHog } from "@/lib/posthog-logs";
 
 export const runtime = "nodejs";
 
@@ -67,6 +68,10 @@ Message: ${safeMessage}
       `,
     });
 
+    logToPostHog("INFO", "package inquiry email sent", {
+      route: "/api/inquiry",
+    });
+
     return Response.json({
       success: true,
       message: "Inquiry sent successfully",
@@ -74,6 +79,11 @@ Message: ${safeMessage}
 
   } catch (error) {
     console.error("Inquiry error:", error);
+    logToPostHog("ERROR", "package inquiry failed", {
+      route: "/api/inquiry",
+      error_type: error?.name,
+      error_code: error?.code,
+    });
     return Response.json(
       { success: false, message: "Server error" },
       { status: 500 }

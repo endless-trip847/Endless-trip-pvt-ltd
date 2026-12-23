@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import posthog from "posthog-js";
 
 export default function ManagePackages() {
   const router = useRouter();
@@ -38,6 +39,7 @@ export default function ManagePackages() {
 
       if (data.success) {
         setPackages((prev) => prev.filter((p) => p.id !== id));
+        posthog.capture("package_deleted", { package_id: id });
       } else {
         alert("Failed to delete package");
       }
