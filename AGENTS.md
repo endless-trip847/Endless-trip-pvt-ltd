@@ -22,12 +22,18 @@ Setup, environment variables, deployment, and contribution rules live in [docs/s
 | Recommendation form validation and payload | `src/lib/inquiry.ts` |
 | Journal dates, body HTML, article metadata | `src/lib/journal.ts` |
 | Sitemap XML | `src/lib/sitemap.ts` |
-| Journal reads and inquiry writes | `src/lib/site.functions.ts` |
+| Journal catalogue | `src/data/journal-posts.ts` |
+| Inquiry WhatsApp handoff URL | `src/lib/inquiry.ts` |
 | Country lists and lookup | `src/data/countries.ts` |
 | One country page model | `src/data/country-page.ts` |
 | Place maps and photographs | `src/data/place-guides.ts` |
 | Home map regions and pins | `src/data/map-explorer.ts` |
+| Country search | `src/data/countries.ts` |
+| Journey trip-type pages | `src/data/journeys.ts` |
+| Privacy, terms, cancellation | `src/data/policies.ts` |
+| Enquiry submit, Turnstile, rate limit | `src/lib/site.functions.ts` |
+| Search and conversion events | `src/lib/analytics.ts` |
 
 ## Verification
 
-After a behaviour change, run `npm test` and `npm run typecheck`. After a UI change, smoke-test `/`, `/destinations`, `/destinations/italy`, `/contact`, and `/journal` on `http://localhost:8080/` and exercise the interaction, not only the first paint.
+After a behaviour change, run `npm test` and `npm run typecheck`. After a UI change, smoke-test `/`, `/destinations`, `/destinations/italy`, `/journeys/honeymoon`, `/contact`, `/journal`, and `/privacy` on `http://localhost:8080/` and exercise the interaction, not only the first paint.

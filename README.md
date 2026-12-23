@@ -7,7 +7,7 @@ This repository is a TanStack Start application. Pages live in `src/routes`. Dom
 ## Start here
 
 1. Read [docs/setup.md](docs/setup.md) and run the site locally.
-2. Copy the keys listed in [docs/environment.md](docs/environment.md) into `.env`.
+2. Read [docs/environment.md](docs/environment.md). WhatsApp works without keys. Mail, Turnstile, and PostHog need the keys listed there.
 3. Read [docs/architecture.md](docs/architecture.md) before changing a page or a module.
 4. Use [docs/contributing.md](docs/contributing.md) for branch, commit, and review rules.
 5. Use [docs/deployment.md](docs/deployment.md) only when you are ready to publish.
@@ -21,11 +21,13 @@ A new engineer or agent should be able to install, run, test, and find the right
 | `/` | Home: hero video, featured countries, map explorer, journal teasers |
 | `/destinations` | Country directory grouped into featured, further afield, and India |
 | `/destinations/$country` | One country guide: facts, map, places, gallery, inquiry |
-| `/journal` | Journal index from Supabase `blog_posts` |
+| `/journal` | Journal index from the local journal catalogue |
 | `/journal/$slug` | One journal essay |
 | `/about` | Studio story and team |
+| `/journeys` and `/journeys/$slug` | Trip-type landing pages: honeymoon, family, friends, slow travel, celebration |
 | `/contact` | Recommendation form and studio contact facts |
-| `/sitemap.xml` | XML sitemap of static pages, countries, and journal posts |
+| `/privacy`, `/terms`, `/cancellation` | Privacy, terms, and cancellation policies |
+| `/sitemap.xml` | XML sitemap of static pages, countries, journeys, policies, and journal posts |
 | `/packages` and `/packages/$slug` | Redirect to `/destinations` |
 
 ## Everyday commands

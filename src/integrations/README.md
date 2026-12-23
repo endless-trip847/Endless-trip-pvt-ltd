@@ -1,18 +1,11 @@
 # Integrations
 
-External service clients. Routes should not import these directly. Use `src/lib/site.functions.ts` for journal reads and inquiry writes unless you are building auth middleware.
+The live site no longer reads or writes Supabase. Journal posts live in `src/data/journal-posts.ts`. Inquiries go through `submitInquiry` and still open WhatsApp through `inquiryWhatsAppHref` in `src/lib/inquiry.ts`.
 
-## Supabase
+## Leftover Supabase files
 
-| File | Runtime | Role |
-| --- | --- | --- |
-| `supabase/client.ts` | Browser and SSR fallback | Public anon client from `VITE_*` or `SUPABASE_*` |
-| `supabase/client.server.ts` | Server only | Admin client with service role key |
-| `supabase/auth-middleware.ts` | Worker / SSR | Session handling when auth routes are enabled |
+`src/integrations/supabase/` is unused template code from the earlier Lovable setup. Do not call it from routes or components.
 
-Required keys are listed in [docs/environment.md](../../docs/environment.md).
+## Inquiry delivery
 
-## Rules
-
-- Never expose `SUPABASE_SERVICE_ROLE_KEY` to the browser.
-- Do not query `blog_posts` or `inquiries` from a route file. Call `listPosts`, `getPost`, or `submitInquiry` in `site.functions.ts` instead.
+The live form calls `submitInquiry`, then opens WhatsApp. Mail, Turnstile, and PostHog keys are documented in [docs/environment.md](../../docs/environment.md).

@@ -11,13 +11,18 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CancellationRouteImport } from './routes/cancellation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as PackagesRouteImport } from './routes/packages'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as DestinationsCountryRouteImport } from './routes/destinations_.$country'
 import { Route as JournalSlugRouteImport } from './routes/journal_.$slug'
+import { Route as JourneysSlugRouteImport } from './routes/journeys_.$slug'
 import { Route as PackagesSlugRouteImport } from './routes/packages_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -28,6 +33,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CancellationRoute = CancellationRouteImport.update({
+  id: '/cancellation',
+  path: '/cancellation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -45,14 +55,29 @@ const JournalRoute = JournalRouteImport.update({
   path: '/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JourneysRoute = JourneysRouteImport.update({
+  id: '/journeys',
+  path: '/journeys',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PackagesRoute = PackagesRouteImport.update({
   id: '/packages',
   path: '/packages',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsCountryRoute = DestinationsCountryRouteImport.update({
@@ -65,6 +90,11 @@ const JournalSlugRoute = JournalSlugRouteImport.update({
   path: '/journal/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JourneysSlugRoute = JourneysSlugRouteImport.update({
+  id: '/journeys_/$slug',
+  path: '/journeys/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PackagesSlugRoute = PackagesSlugRouteImport.update({
   id: '/packages_/$slug',
   path: '/packages/$slug',
@@ -74,38 +104,53 @@ const PackagesSlugRoute = PackagesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cancellation': typeof CancellationRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/journal': typeof JournalRoute
+  '/journeys': typeof JourneysRoute
   '/packages': typeof PackagesRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/destinations/$country': typeof DestinationsCountryRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/journeys/$slug': typeof JourneysSlugRoute
   '/packages/$slug': typeof PackagesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cancellation': typeof CancellationRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/journal': typeof JournalRoute
+  '/journeys': typeof JourneysRoute
   '/packages': typeof PackagesRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/destinations/$country': typeof DestinationsCountryRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/journeys/$slug': typeof JourneysSlugRoute
   '/packages/$slug': typeof PackagesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cancellation': typeof CancellationRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/journal': typeof JournalRoute
+  '/journeys': typeof JourneysRoute
   '/packages': typeof PackagesRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/destinations_/$country': typeof DestinationsCountryRoute
   '/journal_/$slug': typeof JournalSlugRoute
+  '/journeys_/$slug': typeof JourneysSlugRoute
   '/packages_/$slug': typeof PackagesSlugRoute
 }
 export interface FileRouteTypes {
@@ -113,50 +158,70 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/cancellation'
     | '/contact'
     | '/destinations'
     | '/journal'
+    | '/journeys'
     | '/packages'
+    | '/privacy'
     | '/sitemap.xml'
+    | '/terms'
     | '/destinations/$country'
     | '/journal/$slug'
+    | '/journeys/$slug'
     | '/packages/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/cancellation'
     | '/contact'
     | '/destinations'
     | '/journal'
+    | '/journeys'
     | '/packages'
+    | '/privacy'
     | '/sitemap.xml'
+    | '/terms'
     | '/destinations/$country'
     | '/journal/$slug'
+    | '/journeys/$slug'
     | '/packages/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/cancellation'
     | '/contact'
     | '/destinations'
     | '/journal'
+    | '/journeys'
     | '/packages'
+    | '/privacy'
     | '/sitemap.xml'
+    | '/terms'
     | '/destinations_/$country'
     | '/journal_/$slug'
+    | '/journeys_/$slug'
     | '/packages_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CancellationRoute: typeof CancellationRoute
   ContactRoute: typeof ContactRoute
   DestinationsRoute: typeof DestinationsRoute
   JournalRoute: typeof JournalRoute
+  JourneysRoute: typeof JourneysRoute
   PackagesRoute: typeof PackagesRoute
+  PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
   DestinationsCountryRoute: typeof DestinationsCountryRoute
   JournalSlugRoute: typeof JournalSlugRoute
+  JourneysSlugRoute: typeof JourneysSlugRoute
   PackagesSlugRoute: typeof PackagesSlugRoute
 }
 
@@ -174,6 +239,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cancellation': {
+      id: '/cancellation'
+      path: '/cancellation'
+      fullPath: '/cancellation'
+      preLoaderRoute: typeof CancellationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -197,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journeys': {
+      id: '/journeys'
+      path: '/journeys'
+      fullPath: '/journeys'
+      preLoaderRoute: typeof JourneysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/packages': {
       id: '/packages'
       path: '/packages'
@@ -204,11 +283,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PackagesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/destinations_/$country': {
@@ -225,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journeys_/$slug': {
+      id: '/journeys_/$slug'
+      path: '/journeys/$slug'
+      fullPath: '/journeys/$slug'
+      preLoaderRoute: typeof JourneysSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/packages_/$slug': {
       id: '/packages_/$slug'
       path: '/packages/$slug'
@@ -238,13 +338,18 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CancellationRoute: CancellationRoute,
   ContactRoute: ContactRoute,
   DestinationsRoute: DestinationsRoute,
   JournalRoute: JournalRoute,
+  JourneysRoute: JourneysRoute,
   PackagesRoute: PackagesRoute,
+  PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
   DestinationsCountryRoute: DestinationsCountryRoute,
   JournalSlugRoute: JournalSlugRoute,
+  JourneysSlugRoute: JourneysSlugRoute,
   PackagesSlugRoute: PackagesSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,27 +1,9 @@
 # Supabase
 
-Database schema and storage for journal posts and recommendation inquiries.
+This folder is leftover from the earlier Lovable setup. The live site no longer reads journal posts, stores inquiries, or serves the hero video from Supabase.
 
-## Tables used by this site
+- Journal posts: `src/data/journal-posts.ts`
+- Inquiries: WhatsApp handoff from `src/lib/inquiry.ts`
+- Hero video: `public/video/hero-touristy.mp4`
 
-| Table | Access | Purpose |
-| --- | --- | --- |
-| `blog_posts` | Public read via service role in server functions | Journal index and essays |
-| `inquiries` | Public insert | Recommendation form submissions |
-| `packages` | Public read | Legacy data; site routes redirect `/packages` to destinations |
-
-Row-level security policies allow public read on posts and packages and public insert on inquiries.
-
-## Migrations
-
-SQL files live in `supabase/migrations/`. Apply with the Supabase CLI against the project linked to this repo, or through the Supabase dashboard.
-
-Do not commit `supabase/.temp/` — it holds local CLI state.
-
-## Storage
-
-Migration `20261219101700_site_media_public_bucket.sql` defines a public `site_media` bucket when that migration is applied to your project.
-
-## Environment
-
-Connection keys are documented in [docs/environment.md](../docs/environment.md). Server functions use the service role client in `src/integrations/supabase/client.server.ts`.
+Keep the migrations only if you still need the old project for reference. Do not commit `supabase/.temp/`.

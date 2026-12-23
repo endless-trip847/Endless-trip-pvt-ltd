@@ -6,7 +6,7 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const xml = await buildSitemapXml();
+        const xml = buildSitemapXml();
         return new Response(xml, {
           headers: {
             "Content-Type": "application/xml",

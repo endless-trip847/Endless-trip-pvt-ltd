@@ -6,9 +6,16 @@ import { SITE } from "@/lib/site";
 
 const footerLinks = [
   { to: "/destinations", label: "Destinations" },
+  { to: "/journeys", label: "Journeys" },
   { to: "/journal", label: "Journal" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
+] as const;
+
+const policyLinks = [
+  { to: "/privacy", label: "Privacy" },
+  { to: "/terms", label: "Terms" },
+  { to: "/cancellation", label: "Cancellation" },
 ] as const;
 
 export function SiteFooter() {
@@ -96,8 +103,17 @@ export function SiteFooter() {
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
-              <span className="leading-6">{SITE.address}</span>
+              <a
+                href={SITE.mapsHref}
+                target="_blank"
+                rel="noreferrer"
+                className="leading-6 hover:text-cream"
+              >
+                {SITE.address}
+              </a>
             </li>
+            <li className="text-cream/60">{SITE.hours}</li>
+            <li className="text-cream/60">{SITE.legalName}</li>
             <li className="flex items-center gap-3">
               <Instagram className="h-4 w-4 shrink-0 text-brass" />
               <a
@@ -119,7 +135,13 @@ export function SiteFooter() {
             &copy; {new Date().getFullYear()} Endless Trips Pvt. Ltd. All rights
             reserved.
           </p>
-          <p>Creating memories that last forever</p>
+          <p className="flex flex-wrap gap-4">
+            {policyLinks.map((link) => (
+              <Link key={link.to} to={link.to} className="hover:text-cream">
+                {link.label}
+              </Link>
+            ))}
+          </p>
         </div>
       </div>
     </footer>

@@ -9,6 +9,7 @@ These components render the public site. They may keep interaction state. They s
 | `SiteHeader.tsx` | Fixed navigation |
 | `SiteFooter.tsx` | Contact facts from `SITE` |
 | `WhatsAppFloat.tsx` | Floating WhatsApp link from `SITE.whatsappHref` |
+| `AnalyticsConsent.tsx` | PostHog consent when `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` are set |
 | `WhatsAppIcon.tsx` | WhatsApp mark |
 | `SmoothScroll.tsx` | Lenis smooth scrolling |
 
@@ -36,7 +37,12 @@ These components render the public site. They may keep interaction state. They s
 
 | Component | Role |
 | --- | --- |
-| `RecommendationAsk.tsx` | Collects form fields, calls `buildInquiry`, then `submitInquiry` |
+| `RecommendationAsk.tsx` | Collects form fields, calls `buildInquiry` and `submitInquiry`, then opens `inquiryWhatsAppHref` |
+| `InquiryFallback.tsx` | WhatsApp, phone, and email beside the form |
+| `InquiryTrust.tsx` | Studio facts near the enquiry form |
+| `TurnstileField.tsx` | Cloudflare Turnstile widget when `VITE_TURNSTILE_SITE_KEY` is set |
+| `DestinationSearch.tsx` | Country search that calls `searchCountries` and tracks `search_performed` |
+| `PolicyArticle.tsx` | Renders a policy from `getPolicy` |
 
 ## Rules
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { track } from "@/lib/analytics";
 
 const STORIES = [
   {
@@ -62,7 +63,15 @@ export function EuropeStories() {
               <li key={m}>
                 <button
                   type="button"
-                  onClick={() => setMood(m)}
+                  onClick={() => {
+                    setMood(m);
+                    track("search_performed", {
+                      query: m,
+                      resultCount: m === "All" ? STORIES.length : STORIES.filter((s) => s.tag === m).length,
+                      source: "home_mood",
+                      path: "/",
+                    });
+                  }}
                   className={[
                     "rounded-full px-3 py-1.5 transition",
                     mood === m

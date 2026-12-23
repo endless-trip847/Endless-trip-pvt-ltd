@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { listJournalPosts } from "@/data/journal-posts";
 import { formatJournalDate } from "@/lib/journal";
-import { listPosts } from "@/lib/site.functions";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/journal")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/journal")({
         "Long-form travel writing, destination guides and tips from the Endless Trips atelier — written for Indian travellers.",
       path: "/journal",
     }),
-  loader: async () => ({ posts: await listPosts() }),
+  loader: () => ({ posts: listJournalPosts() }),
   component: JournalPage,
 });
 

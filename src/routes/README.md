@@ -5,13 +5,18 @@ TanStack Start file routes. A route may load data, set head tags, and compose co
 | File | Path | Loader or action |
 | --- | --- | --- |
 | `__root.tsx` | shell | Header, footer, WhatsApp button, TravelAgency JSON-LD |
-| `index.tsx` | `/` | `featuredCountries(6)` and `listPosts()` |
-| `destinations.tsx` | `/destinations` | `countryDirectory()` |
+| `index.tsx` | `/` | `featuredCountries(6)` and `listJournalPosts()` |
+| `destinations.tsx` | `/destinations` | `countryDirectory()` and `searchCountries(query)` |
 | `destinations_.$country.tsx` | `/destinations/$country` | `getCountryPage(slug)` or not found |
-| `journal.tsx` | `/journal` | `listPosts()` |
-| `journal_.$slug.tsx` | `/journal/$slug` | `getPost()`, then journal presentation helpers |
+| `journal.tsx` | `/journal` | `listJournalPosts()` |
+| `journal_.$slug.tsx` | `/journal/$slug` | `getJournalPost()`, then journal presentation helpers |
 | `about.tsx` | `/about` | Static studio page |
 | `contact.tsx` | `/contact` | Recommendation form; optional `country` or `pkg` search |
+| `journeys.tsx` | `/journeys` | `listJourneys()` |
+| `journeys_.$slug.tsx` | `/journeys/$slug` | `getJourney()`, `journeyCountries()`, `journeyJsonLd()` |
+| `privacy.tsx` | `/privacy` | `getPolicy("privacy")` |
+| `terms.tsx` | `/terms` | `getPolicy("terms")` |
+| `cancellation.tsx` | `/cancellation` | `getPolicy("cancellation")` |
 | `sitemap[.]xml.ts` | `/sitemap.xml` | `buildSitemapXml()` |
 | `packages.tsx` | `/packages` | Redirect to `/destinations` |
 | `packages_.$slug.tsx` | `/packages/$slug` | Redirect to `/destinations` |

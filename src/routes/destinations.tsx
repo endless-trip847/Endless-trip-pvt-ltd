@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { DestinationSearch } from "@/components/site/DestinationSearch";
 import { countryDirectory, type CountryGuide } from "@/data/countries";
 import { pageHead } from "@/lib/site";
 
@@ -33,6 +34,8 @@ function DestinationsPage() {
           </p>
         </div>
       </section>
+
+      <DestinationSearch />
 
       <div className="mx-auto max-w-[1400px] px-6 pb-24 md:px-10">
         <CountryGroup

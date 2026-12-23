@@ -5,6 +5,7 @@ import logoSrc from "@/assets/logo.webp";
 
 const links = [
   { to: "/destinations", label: "Destinations" },
+  { to: "/journeys", label: "Journeys" },
   { to: "/journal", label: "Journal" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },

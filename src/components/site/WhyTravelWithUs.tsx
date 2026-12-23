@@ -24,7 +24,6 @@ export function WhyTravelWithUs() {
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [beatProgress, setBeatProgress] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -41,15 +40,15 @@ export function WhyTravelWithUs() {
     if (!section) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio > 0.35),
-      { threshold: [0.35, 0.6] }
+      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio > 0.2),
+      { threshold: [0.2, 0.5] }
     );
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || paused || !inView) return;
+    if (reducedMotion || !inView) return;
 
     let frame = 0;
     const started = performance.now();
@@ -68,7 +67,7 @@ export function WhyTravelWithUs() {
 
     frame = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frame);
-  }, [active, inView, paused, reducedMotion]);
+  }, [active, inView, reducedMotion]);
 
   const fill = reducedMotion
     ? 100
@@ -79,8 +78,6 @@ export function WhyTravelWithUs() {
       ref={sectionRef}
       className="relative min-h-[100dvh] overflow-hidden bg-ink"
       aria-label="Why travel with Endless Trips"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
     >
       <img
         src="/places/italy/lake-como.jpg"

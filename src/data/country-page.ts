@@ -9,6 +9,7 @@
 
 import { getCountry, type CountryGuide } from "@/data/countries";
 import { getPlaceGuide, type CountryPlaceGuide, type PlaceGuide } from "@/data/place-guides";
+import { breadcrumbJsonLd, canonicalUrl, SITE } from "@/lib/site";
 
 export type Slide = {
   src: string;
@@ -26,7 +27,26 @@ export type CountryPageModel = {
   notes: Record<string, string>;
   slides: Slide[];
   gallery: Slide[];
+  inclusions: string[];
+  exclusions: string[];
+  jsonLd: unknown[];
 };
+
+const JOURNEY_INCLUSIONS = [
+  "Stays chosen for the place, the pace, and the people travelling.",
+  "On-ground travel: cars, trains, boats, and the transfers between days.",
+  "A day-by-day plan with time left unscheduled.",
+  "Visa guidance and the papers a file usually needs.",
+  "Special arrangements such as meals, celebrations, and room requests.",
+];
+
+const JOURNEY_EXCLUSIONS = [
+  "International or domestic flights, unless the itinerary says they are included.",
+  "Visa fees paid to a government or visa centre.",
+  "Travel insurance, unless we arrange it at your request.",
+  "Meals, drinks, and personal spending not named in the itinerary.",
+  "Anything a supplier lists as optional or payable locally.",
+];
 
 function uniqueSlides(slides: Array<Slide | null | undefined>): Slide[] {
   const seen = new Set<string>();
@@ -90,5 +110,67 @@ export function getCountryPage(slug: string): CountryPageModel | undefined {
     ]),
   );
 
-  return { country, guide, places, notes, slides, gallery };
+  const path = `/destinations/${country.slug}`;
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Countries", path: "/destinations" },
+      { name: country.name, path },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristDestination",
+      name: country.name,
+      description: country.intro,
+      url: canonicalUrl(path),
+      image: country.image.startsWith("http") ? country.image : canonicalUrl(country.image),
+      touristType: "Indian travellers",
+      includesAttraction: country.places.map((place) => ({
+        "@type": "TouristAttraction",
+        name: place.name,
+        description: place.note,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristTrip",
+      name: `${country.name} journey with ${SITE.name}`,
+      description: `${country.intro} Typical length ${country.days}. Indicative land cost ${country.budget} per person.`,
+      touristType: "Indian travellers",
+      provider: {
+        "@type": "TravelAgency",
+        name: SITE.name,
+        url: SITE.url,
+        telephone: SITE.phoneTel,
+      },
+      itinerary: {
+        "@type": "ItemList",
+        itemListElement: country.places.map((place, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: place.name,
+          description: place.note,
+        })),
+      },
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "INR",
+        description: country.budgetNote,
+        url: canonicalUrl(path),
+        availability: "https://schema.org/InStock",
+      },
+    },
+  ];
+
+  return {
+    country,
+    guide,
+    places,
+    notes,
+    slides,
+    gallery,
+    inclusions: JOURNEY_INCLUSIONS,
+    exclusions: JOURNEY_EXCLUSIONS,
+    jsonLd,
+  };
 }

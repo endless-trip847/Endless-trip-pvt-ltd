@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { AnalyticsConsent } from "@/components/site/AnalyticsConsent";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
@@ -161,6 +162,7 @@ function RootComponent() {
           <WhatsAppFloat />
         </div>
       </SmoothScroll>
+      <AnalyticsConsent />
       <Toaster />
     </QueryClientProvider>
   );

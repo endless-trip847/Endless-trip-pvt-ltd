@@ -1,21 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import { formatJournalDate } from "@/lib/journal";
-import { listPosts } from "@/lib/site.functions";
 import { featuredCountries } from "@/data/countries";
+import { listJournalPosts } from "@/data/journal-posts";
 import { HeroVideo } from "@/components/site/HeroVideo";
 import { TextMarquee } from "@/components/site/TextMarquee";
 import { EuropeStories } from "@/components/site/EuropeStories";
 import { DestinationExplorer } from "@/components/site/DestinationExplorer";
 import { ADayWith } from "@/components/site/ADayWith";
 import { WhyTravelWithUs } from "@/components/site/WhyTravelWithUs";
+import { WhatWeTakeCareOf } from "@/components/site/WhatWeTakeCareOf";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { pageHead, SITE } from "@/lib/site";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -38,80 +34,21 @@ export const Route = createFileRoute("/")({
       ],
     };
   },
-  loader: async () => {
-    const posts = await listPosts();
-    return {
-      featured: featuredCountries(6),
-      posts: posts.slice(0, 3),
-    };
-  },
+  loader: () => ({
+    featured: featuredCountries(6),
+    posts: listJournalPosts().slice(0, 3),
+  }),
   component: HomePage,
 });
 
-const STEPS = [
-  {
-    num: "01",
-    title: "Discover",
-    body: "Tell us what excites you — the mountains, the coast, the cities you've dreamt about. We listen.",
-  },
-  {
-    num: "02",
-    title: "Curate",
-    body: "We shape a day-by-day plan with hand-picked stays, local experiences and seamless logistics.",
-  },
-  {
-    num: "03",
-    title: "Refine",
-    body: "We fine-tune every detail together — pace, meals, budget, comfort level — until it feels perfect.",
-  },
-  {
-    num: "04",
-    title: "Escape",
-    body: "You travel with 24/7 on-ground support and the confidence that someone has your back, always.",
-  },
-] as const;
-
 function HomePage() {
   const { featured, posts } = Route.useLoaderData();
-  const stepsRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!stepsRef.current) return;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from("[data-step]", {
-        opacity: 0,
-        y: 32,
-        duration: 0.65,
-        stagger: 0.12,
-        ease: "power2.out",
-        clearProps: "opacity,transform",
-        scrollTrigger: {
-          trigger: stepsRef.current,
-          start: "top 80%",
-          once: true,
-          invalidateOnRefresh: true,
-        },
-      });
-    }, stepsRef);
-
-    const refresh = () => ScrollTrigger.refresh();
-    const t = window.setTimeout(refresh, 400);
-    return () => {
-      window.clearTimeout(t);
-      ctx.revert();
-    };
-  }, []);
 
   return (
     <>
       {/* ============ HERO ============ */}
       <HeroVideo
-        src="https://yhupzytmtxziritphhfu.supabase.co/storage/v1/object/public/site-media/hero-touristy-4k.mp4"
+        src="/video/hero-touristy.mp4"
         poster="/video/hero-touristy-poster.jpg?v=3"
         className="relative z-10 flex min-h-[100dvh] flex-col justify-end px-6 pb-[4.75rem] pt-28 md:px-12 md:pb-24 lg:px-16"
       >
@@ -244,32 +181,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ============ HOW WE PLAN ============ */}
-      <section ref={stepsRef} className="border-t border-border/50 bg-cream py-20 md:py-28">
-        <div className="mx-auto max-w-[1280px] px-6 md:px-10">
-          <div className="mb-14 max-w-2xl">
-            <p className="text-sm tracking-wide text-muted-foreground">How we plan</p>
-            <h2 className="mt-3 font-serif text-3xl font-light text-ink md:text-5xl text-balance">
-              One designer. Four careful steps.
-            </h2>
-          </div>
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {STEPS.map((step) => (
-              <div key={step.num} data-step className="border-t border-border pt-6">
-                <span className="font-serif text-sm tracking-[0.14em] text-brass">
-                  {step.num}
-                </span>
-                <h3 className="mt-4 font-serif text-2xl font-light text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                  {step.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhatWeTakeCareOf />
 
       {/* ============ JOURNAL ============ */}
       {posts.length > 0 && (

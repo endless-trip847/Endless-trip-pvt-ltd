@@ -1,5 +1,6 @@
 import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
+import { InquiryTrust } from "@/components/site/InquiryTrust";
 import { RecommendationAsk } from "@/components/site/RecommendationAsk";
 import { pageHead, SITE } from "@/lib/site";
 
@@ -8,7 +9,7 @@ export const Route = createFileRoute("/contact")({
     pageHead({
       title: "Tell us the vibe — Recommendations from Endless Trips",
       description:
-        "Not sure what to do or when? Share the vibe, occasion, people and dates. Endless Trips will come back with tailor-fit recommendations. WhatsApp +91 72850 64444.",
+        "Not sure what to do or when? Share the vibe, occasion, people and dates. Continue on WhatsApp and Endless Trips will come back with tailor-fit recommendations.",
       path: "/contact",
     }),
   validateSearch: z.object({
@@ -45,12 +46,16 @@ function ContactPage() {
             <dl className="space-y-8 border-t border-border pt-8">
               <Item k="Phone & WhatsApp" v={SITE.phoneDisplay} href={`tel:${SITE.phoneTel}`} />
               <Item k="Email" v={SITE.email} href={`mailto:${SITE.email}`} />
-              <Item k="Studio" v={SITE.address} />
+              <Item k="Studio" v={SITE.address} href={SITE.mapsHref} />
               <Item k="Instagram" v={SITE.instagramHandle} href={SITE.instagramHref} />
               <Item k="Hours" v={SITE.hours} />
             </dl>
 
-            <div className="mt-12 rounded-2xl bg-teal p-8 text-cream">
+            <div className="mt-12">
+              <InquiryTrust />
+            </div>
+
+            <div className="mt-8 rounded-2xl bg-teal p-8 text-cream">
               <p className="font-serif text-xl font-light leading-relaxed italic text-cream/80">
                 "Every itinerary starts with a conversation. No templates, no pressure — just an honest
                 chat about what excites you."

@@ -7,8 +7,7 @@ The app builds with Vite and TanStack Start, then deploys as a Cloudflare Worker
 1. `npm test`
 2. `npm run typecheck`
 3. `npm run build`
-4. Confirm `.env` contains the keys in [environment.md](environment.md)
-5. Confirm Wrangler is logged in: `npx wrangler login`
+4. Confirm Wrangler is logged in: `npx wrangler login`
 
 ## Permanent Worker
 
@@ -19,9 +18,8 @@ npm run deploy
 That command:
 
 1. Runs `npm run build`
-2. Checks the required Supabase keys
-3. Writes those keys into `.output/server/wrangler.json`
-4. Runs `npx wrangler deploy --config .output/server/wrangler.json --name endless-trips`
+2. Writes the Worker name into `.output/server/wrangler.json`
+3. Runs `npx wrangler deploy --config .output/server/wrangler.json --name endless-trips`
 
 ## Temporary preview
 
@@ -58,6 +56,8 @@ This app is not currently deployed from this repository to Vercel. If a custom d
 
 ## After deploy
 
-1. Open `/`, `/destinations`, `/destinations/italy`, `/journal`, `/contact`, and `/sitemap.xml`.
-2. Submit a test inquiry and confirm a row lands in Supabase `inquiries`.
-3. Confirm journal posts load.
+1. Open `/`, `/destinations`, `/destinations/italy`, `/journeys/honeymoon`, `/journal`, `/contact`, `/privacy`, and `/sitemap.xml`.
+2. Submit a test inquiry and confirm WhatsApp opens with the enquiry typed in. Tap Send only if you intend to deliver a real test.
+3. Confirm journal posts load and the home hero video plays.
+4. Set Worker secrets for `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, and `VITE_TURNSTILE_SITE_KEY` before treating the host as production.
+5. Set `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` in the environment that runs `npm run build`. Vite writes those values into the browser bundle. A Worker secret added after the build does not reach PostHog.

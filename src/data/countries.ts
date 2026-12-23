@@ -1234,3 +1234,18 @@ export function countryDirectory(): CountryDirectory {
     ),
   };
 }
+
+export function searchCountries(query: string): CountryGuide[] {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return listCountries();
+
+  return COUNTRIES.filter((country) => {
+    if (country.name.toLowerCase().includes(needle)) return true;
+    if (country.slug.includes(needle)) return true;
+    if (country.tagline.toLowerCase().includes(needle)) return true;
+    if (country.matchTerms.some((term) => term.includes(needle) || needle.includes(term))) {
+      return true;
+    }
+    return country.places.some((place) => place.name.toLowerCase().includes(needle));
+  });
+}

@@ -20,8 +20,13 @@ export const SITE = {
   streetAddress: "227, Olive Greens, Gota, SG Highway",
   locality: "Ahmedabad",
   region: "Gujarat",
+  postalCode: "382481",
   country: "IN",
   hours: "Mon - Sat, 10:00 to 19:30 IST",
+  mapsHref:
+    "https://www.google.com/maps/search/?api=1&query=227+Olive+Greens+Gota+SG+Highway+Ahmedabad",
+  geo: { latitude: 23.1016, longitude: 72.5407 },
+  founded: "2011",
 } as const;
 
 export function canonicalUrl(path: string): string {
@@ -56,17 +61,50 @@ export function travelAgencyJsonLd() {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
     name: SITE.name,
+    legalName: SITE.legalName,
     url: SITE.url,
     logo: canonicalUrl("/favicon.ico"),
+    image: canonicalUrl("/favicon.ico"),
     telephone: "+91-72850-64444",
     email: SITE.email,
+    foundingDate: SITE.founded,
+    priceRange: "₹₹₹",
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.streetAddress,
       addressLocality: SITE.locality,
       addressRegion: SITE.region,
+      postalCode: SITE.postalCode,
       addressCountry: SITE.country,
     },
-    sameAs: [SITE.whatsappHref, SITE.instagramHref],
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: SITE.geo.latitude,
+      longitude: SITE.geo.longitude,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "19:30",
+      },
+    ],
+    areaServed: "IN",
+    sameAs: [SITE.whatsappHref, SITE.instagramHref, SITE.mapsHref],
+    hasMap: SITE.mapsHref,
+  };
+}
+
+export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: canonicalUrl(item.path),
+    })),
   };
 }

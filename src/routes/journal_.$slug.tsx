@@ -1,11 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getPost } from "@/lib/site.functions";
+import { getJournalPost } from "@/data/journal-posts";
 import { formatJournalDate, journalArticleHead, renderJournalBody } from "@/lib/journal";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/journal_/$slug")({
-  loader: async ({ params }) => {
-    const post = await getPost({ data: { slug: params.slug } });
+  loader: ({ params }) => {
+    const post = getJournalPost(params.slug);
     if (!post) throw notFound();
     return { post };
   },

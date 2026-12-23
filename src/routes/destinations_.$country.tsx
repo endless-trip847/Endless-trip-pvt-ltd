@@ -16,19 +16,27 @@ export const Route = createFileRoute("/destinations_/$country")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Country | Endless Trips" }] };
-    const { country } = loaderData;
-    return pageHead({
+    const { country, jsonLd } = loaderData;
+    const head = pageHead({
       title: `${country.name} — when to go, budget and days | Endless Trips`,
       description: `${country.name}: ${country.bestTime}. ${country.days}. Typical budget ${country.budget} per person. Places, maps, flights and entry notes for Indian travellers.`,
       path: `/destinations/${params.country}`,
       image: country.image,
     });
+    return {
+      ...head,
+      scripts: jsonLd.map((doc) => ({
+        type: "application/ld+json",
+        children: JSON.stringify(doc),
+      })),
+    };
   },
   component: CountryPage,
 });
 
 function CountryPage() {
-  const { country, guide, places, notes, slides, gallery } = Route.useLoaderData();
+  const { country, guide, places, notes, slides, gallery, inclusions, exclusions } =
+    Route.useLoaderData();
   const [activePlace, setActivePlace] = useState(0);
 
   useEffect(() => {
@@ -74,6 +82,15 @@ function CountryPage() {
 
       <CountryGalleryStrip slides={gallery} />
 
+      <section className="mx-auto max-w-[1400px] px-6 pt-14 md:px-10">
+        <p className="max-w-3xl font-serif text-2xl font-light leading-relaxed text-ink md:text-3xl">
+          {country.intro}
+        </p>
+        <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground">
+          {country.budgetNote} {country.daysNote}
+        </p>
+      </section>
+
       <div className="mx-auto max-w-[1400px] px-6 py-14 md:px-10 md:py-16">
         {guide ? (
           <CountryMap
@@ -111,6 +128,31 @@ function CountryPage() {
               />
             </figure>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-cream px-6 py-16 md:px-10">
+        <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-2">
+          <div>
+            <p className="text-sm tracking-wide text-muted-foreground">Usually included</p>
+            <ul className="mt-6 space-y-3">
+              {inclusions.map((item) => (
+                <li key={item} className="rounded-2xl bg-ivory px-5 py-4 text-sm leading-6 text-ink/80 shadow-soft">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm tracking-wide text-muted-foreground">Usually outside the land cost</p>
+            <ul className="mt-6 space-y-3">
+              {exclusions.map((item) => (
+                <li key={item} className="rounded-2xl bg-ivory px-5 py-4 text-sm leading-6 text-ink/80 shadow-soft">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -12,7 +12,7 @@ Maintenance and verification scripts. None of these run in the browser bundle.
 
 | Script | npm command | Purpose |
 | --- | --- | --- |
-| `deploy-cloudflare.mjs` | `npm run deploy` | Build, inject Worker env vars, Wrangler deploy |
+| `deploy-cloudflare.mjs` | `npm run deploy` | Build and deploy the Cloudflare Worker |
 
 ## Asset and content maintenance
 
