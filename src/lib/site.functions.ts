@@ -3,7 +3,7 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 export const listPackages = createServerFn({ method: "GET" })
-  .inputValidator((d: { region?: string; limit?: number } | undefined) => d ?? {})
+  .validator((d: { region?: string; limit?: number } | undefined) => d ?? {})
   .handler(async ({ data }) => {
     let q = supabaseAdmin
       .from("packages")
@@ -18,7 +18,7 @@ export const listPackages = createServerFn({ method: "GET" })
   });
 
 export const getPackage = createServerFn({ method: "GET" })
-  .inputValidator((d: { slug: string }) => z.object({ slug: z.string().min(1).max(200) }).parse(d))
+  .validator((d: { slug: string }) => z.object({ slug: z.string().min(1).max(200) }).parse(d))
   .handler(async ({ data }) => {
     const { data: row, error } = await supabaseAdmin
       .from("packages")
@@ -54,7 +54,7 @@ export const listPosts = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const getPost = createServerFn({ method: "GET" })
-  .inputValidator((d: { slug: string }) => z.object({ slug: z.string().min(1).max(200) }).parse(d))
+  .validator((d: { slug: string }) => z.object({ slug: z.string().min(1).max(200) }).parse(d))
   .handler(async ({ data }) => {
     const { data: row, error } = await supabaseAdmin
       .from("blog_posts").select("*").eq("slug", data.slug).maybeSingle();
@@ -69,12 +69,12 @@ const inquirySchema = z.object({
   destination: z.string().trim().max(100).optional().or(z.literal("")),
   travelers: z.coerce.number().int().min(1).max(50).optional(),
   budget: z.string().trim().max(50).optional().or(z.literal("")),
-  travel_date: z.string().trim().max(20).optional().or(z.literal("")),
+  travel_date: z.string().trim().max(40).optional().or(z.literal("")),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
 });
 
 export const submitInquiry = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => inquirySchema.parse(d))
+  .validator((d: unknown) => inquirySchema.parse(d))
   .handler(async ({ data }) => {
     const { error } = await supabaseAdmin.from("inquiries").insert({
       name: data.name,

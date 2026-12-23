@@ -11,14 +11,19 @@ import {
 import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { Toaster } from "@/components/ui/sonner";
+import { travelAgencyJsonLd } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">
+          Page not found
+        </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
@@ -35,7 +40,13 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({
+  error,
+  reset,
+}: {
+  error: unknown;
+  reset: () => void;
+}) {
   console.error(error);
   const router = useRouter();
 
@@ -46,7 +57,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Something went wrong on our end. You can try refreshing or head back
+          home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -70,15 +82,25 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRouteWithContext<{
+  queryClient: QueryClient;
+}>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Endless Trips - Bespoke India & World Holidays" },
-      { name: "description", content: "Handcrafted international and domestic holiday packages from India. 20+ years curating Kashmir, Ladakh, Goa, Dubai, Bali, Switzerland and more." },
+      { title: "Endless Trips - Bespoke Europe & World Holidays" },
+      {
+        name: "description",
+        content:
+          "Insider-led luxury holidays to Europe and beyond. 20+ years curating Switzerland, Italy, France, Greece, Scandinavia and more from India.",
+      },
       { name: "author", content: "Endless Trips Pvt. Ltd." },
-      { name: "keywords", content: "India travel agency, international tour packages India, Kashmir tour, Ladakh package, Dubai Bali honeymoon, Switzerland tour from India, Endless Trips" },
+      {
+        name: "keywords",
+        content:
+          "luxury Europe travel, Europe tour packages India, Switzerland tour, Italy honeymoon, France holiday, Endless Trips",
+      },
       { property: "og:site_name", content: "Endless Trips" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_IN" },
@@ -87,28 +109,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,300;12..96,400;12..96,500;12..96,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+      },
     ],
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "TravelAgency",
-          name: "Endless Trips",
-          url: "https://endless-holidays.lovable.app",
-          logo: "https://endless-holidays.lovable.app/favicon.ico",
-          telephone: "+91-72850-64444",
-          email: "sales@endlesstrips.in",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Ahmedabad",
-            addressRegion: "Gujarat",
-            addressCountry: "IN",
-          },
-          sameAs: ["https://wa.me/917285064444"],
-        }),
+        children: JSON.stringify(travelAgencyJsonLd()),
       },
     ],
   }),
@@ -137,13 +151,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col">
-        <SiteHeader />
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        <SiteFooter />
-      </div>
+      <SmoothScroll>
+        <div className="flex min-h-screen flex-col">
+          <SiteHeader />
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <SiteFooter />
+          <WhatsAppFloat />
+        </div>
+      </SmoothScroll>
       <Toaster />
     </QueryClientProvider>
   );
