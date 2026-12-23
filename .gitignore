@@ -16,6 +16,11 @@ dist-ssr
 .nitro
 *.local
 
+# Secrets and local backups
+.env
+.env.lovable.bak
+supabase/.temp/
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { COUNTRIES, featuredCountries } from "@/data/countries";
+import { countryDirectory, type CountryGuide } from "@/data/countries";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/destinations")({
@@ -14,14 +14,7 @@ export const Route = createFileRoute("/destinations")({
 });
 
 function DestinationsPage() {
-  const featured = featuredCountries();
-  const moreWorld = COUNTRIES.filter(
-    (country) => country.region === "international" && !country.featured,
-  );
-  const indiaHub = COUNTRIES.find((country) => country.slug === "india");
-  const india = COUNTRIES.filter(
-    (country) => country.region === "domestic" && country.slug !== "india",
-  );
+  const { featured, furtherAfield, indiaHub, indiaRegions } = countryDirectory();
 
   return (
     <div className="bg-cream">
@@ -50,13 +43,13 @@ function DestinationsPage() {
         />
         <CountryGroup
           title="Further afield"
-          note={`${moreWorld.length} countries`}
-          items={moreWorld}
+          note={`${furtherAfield.length} countries`}
+          items={furtherAfield}
         />
         <CountryGroup
           title="Within India"
-          note={`${india.length} regions`}
-          items={india}
+          note={`${indiaRegions.length} regions`}
+          items={indiaRegions}
           lead={indiaHub}
         />
       </div>
@@ -73,9 +66,9 @@ function CountryGroup({
 }: {
   title: string;
   note: string;
-  items: typeof COUNTRIES;
+  items: CountryGuide[];
   large?: boolean;
-  lead?: (typeof COUNTRIES)[number];
+  lead?: CountryGuide;
 }) {
   if (!items.length && !lead) return null;
   return (
@@ -110,7 +103,7 @@ function CountryCard({
   country,
   large = false,
 }: {
-  country: (typeof COUNTRIES)[number];
+  country: CountryGuide;
   large?: boolean;
 }) {
   return (

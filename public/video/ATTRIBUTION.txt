@@ -1,0 +1,21 @@
+Hero Europe video assets
+========================
+
+File: hero-europe.mp4
+Poster: hero-europe-poster.jpg
+
+Current hero source:
+4K encode hosted at Supabase Storage:
+https://yhupzytmtxziritphhfu.supabase.co/storage/v1/object/public/site-media/hero-touristy-4k.mp4
+
+Previous note:
+Insider DMC homepage hero video
+https://www.insiderdmc.com/
+Media URL used: https://pedroneves-duall.github.io/insider-videos/hero.mp4
+
+Note: Sourced at request for visual reference / temporary hero. Replace with
+licensed Endless Trips footage before production launch if rights are unclear.
+
+Previous backups in this folder:
+- hero-europe-montage.bak (Paris → Amalfi → Alps → Venice montage)
+- hero-europe-alps-only.mp4.bak (Swiss Alps only)

@@ -1,48 +1,13 @@
+/**
+ * Server functions module.
+ *
+ * Routes call listPosts, getPost, and submitInquiry. Supabase queries, slug
+ * validation, and inquiry persistence stay inside this module.
+ */
+
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-
-export const listPackages = createServerFn({ method: "GET" })
-  .validator((d: { region?: string; limit?: number } | undefined) => d ?? {})
-  .handler(async ({ data }) => {
-    let q = supabaseAdmin
-      .from("packages")
-      .select("id,slug,title,destination,region,days,nights,price,rating,hero_image,featured")
-      .order("featured", { ascending: false })
-      .order("price", { ascending: true });
-    if (data.region) q = q.eq("region", data.region);
-    if (data.limit) q = q.limit(data.limit);
-    const { data: rows, error } = await q;
-    if (error) return { rows: [], error: error.message };
-    return { rows: rows ?? [], error: null };
-  });
-
-export const getPackage = createServerFn({ method: "GET" })
-  .validator((d: { slug: string }) => z.object({ slug: z.string().min(1).max(200) }).parse(d))
-  .handler(async ({ data }) => {
-    const { data: row, error } = await supabaseAdmin
-      .from("packages")
-      .select("*")
-      .eq("slug", data.slug)
-      .maybeSingle();
-    if (error) throw new Error(error.message);
-    return row;
-  });
-
-export const listDestinations = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await supabaseAdmin
-    .from("packages")
-    .select("destination,region,hero_image,price")
-    .order("price", { ascending: true });
-  if (error) return [];
-  const map = new Map<string, { destination: string; region: string; hero_image: string; from: number; count: number }>();
-  for (const r of data ?? []) {
-    const cur = map.get(r.destination);
-    if (cur) cur.count += 1;
-    else map.set(r.destination, { destination: r.destination, region: r.region, hero_image: r.hero_image, from: r.price, count: 1 });
-  }
-  return Array.from(map.values());
-});
 
 export const listPosts = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await supabaseAdmin

@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import { formatJournalDate } from "@/lib/journal";
 import { listPosts } from "@/lib/site.functions";
 import { featuredCountries } from "@/data/countries";
 import { HeroVideo } from "@/components/site/HeroVideo";
@@ -40,7 +41,7 @@ export const Route = createFileRoute("/")({
   loader: async () => {
     const posts = await listPosts();
     return {
-      featured: featuredCountries().slice(0, 6),
+      featured: featuredCountries(6),
       posts: posts.slice(0, 3),
     };
   },
@@ -305,11 +306,7 @@ function HomePage() {
                     />
                   </div>
                   <p className="mt-5 text-xs tracking-wide text-muted-foreground">
-                    {new Date(p.published_at ?? "").toLocaleDateString("en-IN", {
-                      day: "2-digit",
-                      month: "long",
-                      year: "numeric",
-                    })}
+                    {formatJournalDate(p.published_at)}
                   </p>
                   <h3 className="mt-2 font-serif text-xl font-light leading-snug text-ink text-balance">
                     {p.title}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" fill="none">
+  <!-- Georgia country outline -->
+  <path d="M68,145 C92,122 125,105 165,95 C205,85 248,80 292,80 C335,82 375,88 412,100 C445,112 472,128 495,148 C512,165 522,185 518,205 C512,225 498,242 478,255 C455,268 428,278 398,282 C365,288 332,288 298,285 C262,282 228,275 198,262 C168,250 142,232 122,212 C105,195 90,178 80,162 C72,150 68,145 68,145 Z" fill="#EDE8E0" stroke="#DDD8CF" stroke-width="1.2"/>
+  <!-- Greater Caucasus mountain ridge -->
+  <path d="M98,128 C142,112 198,100 262,95 C325,92 385,95 442,108 C475,118 502,132 518,148" fill="none" stroke="#D5D0C8" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Lesser Caucasus suggestion -->
+  <path d="M118,175 C165,162 225,155 290,155 C355,158 415,170 465,192" fill="none" stroke="#D5D0C8" stroke-width="0.8" stroke-linecap="round"/>
+  <!-- Mtkvari river suggestion -->
+  <path d="M510,195 C480,208 445,218 408,222 C372,225 338,222 305,218 C272,215 242,210 215,208" fill="none" stroke="#D8D3CB" stroke-width="0.6" stroke-linecap="round" stroke-dasharray="3,4"/>
+</svg>

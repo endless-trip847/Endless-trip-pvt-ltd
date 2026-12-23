@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { formatJournalDate } from "@/lib/journal";
 import { listPosts } from "@/lib/site.functions";
 import { pageHead } from "@/lib/site";
 
@@ -46,7 +47,7 @@ function JournalPage() {
             </div>
             <div className="flex flex-col justify-center px-6 pb-8 md:col-span-5 md:px-0 md:pr-10 md:py-10">
               <p className="eyebrow">
-                Featured &middot; {new Date(first.published_at ?? "").toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })}
+                Featured &middot; {formatJournalDate(first.published_at)}
               </p>
               <h2 className="mt-3 font-display text-3xl font-light leading-tight md:text-5xl text-balance">{first.title}</h2>
               <p className="mt-5 font-serif text-lg leading-relaxed text-muted-foreground">{first.excerpt}</p>
@@ -68,7 +69,7 @@ function JournalPage() {
                   />
                 </div>
                 <p className="eyebrow mt-5">
-                  {new Date(p.published_at ?? "").toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })}
+                  {formatJournalDate(p.published_at)}
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-light leading-snug">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.excerpt}</p>

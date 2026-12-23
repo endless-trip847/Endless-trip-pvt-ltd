@@ -1,0 +1,326 @@
+{
+  "europe": {
+    "src": "/maps/europe.svg",
+    "viewBox": "34 89 187 147",
+    "pins": [
+      {
+        "id": "paris",
+        "label": "Paris",
+        "cx": 78.5,
+        "cy": 175.5,
+        "matchTerms": [
+          "paris",
+          "france"
+        ]
+      },
+      {
+        "id": "rome",
+        "label": "Rome",
+        "cx": 103.07,
+        "cy": 189.2,
+        "matchTerms": [
+          "rome",
+          "italy",
+          "venice",
+          "milan"
+        ]
+      },
+      {
+        "id": "spain",
+        "label": "Spain",
+        "cx": 59.4,
+        "cy": 197.35,
+        "matchTerms": [
+          "spain",
+          "barcelona",
+          "madrid"
+        ]
+      },
+      {
+        "id": "switzerland",
+        "label": "Switzerland",
+        "cx": 92,
+        "cy": 175.67,
+        "matchTerms": [
+          "switzerland",
+          "swiss",
+          "zurich"
+        ]
+      },
+      {
+        "id": "london",
+        "label": "London",
+        "cx": 61.44,
+        "cy": 149.34,
+        "matchTerms": [
+          "london",
+          "england",
+          "uk"
+        ]
+      },
+      {
+        "id": "greece",
+        "label": "Greece",
+        "cx": 132.56,
+        "cy": 201.59,
+        "matchTerms": [
+          "greece",
+          "santorini",
+          "athens"
+        ]
+      },
+      {
+        "id": "turkey",
+        "label": "Turkey",
+        "cx": 166.99,
+        "cy": 201.61,
+        "matchTerms": [
+          "turkey",
+          "istanbul",
+          "cappadocia"
+        ]
+      },
+      {
+        "id": "georgia",
+        "label": "Georgia",
+        "cx": 190.21,
+        "cy": 191.49,
+        "matchTerms": [
+          "georgia",
+          "tbilisi"
+        ]
+      },
+      {
+        "id": "prague",
+        "label": "Prague",
+        "cx": 112.03,
+        "cy": 165.06,
+        "matchTerms": [
+          "prague",
+          "czech"
+        ]
+      },
+      {
+        "id": "vienna",
+        "label": "Vienna",
+        "cx": 108.56,
+        "cy": 172.78,
+        "matchTerms": [
+          "vienna",
+          "austria"
+        ]
+      },
+      {
+        "id": "budapest",
+        "label": "Budapest",
+        "cx": 123.23,
+        "cy": 174.23,
+        "matchTerms": [
+          "budapest",
+          "hungary"
+        ]
+      }
+    ]
+  },
+  "japan": {
+    "src": "/maps/japan.svg",
+    "viewBox": "0 0 916 1000",
+    "pins": [
+      {
+        "id": "tokyo",
+        "label": "Tokyo",
+        "cx": 620,
+        "cy": 480,
+        "matchTerms": [
+          "japan",
+          "tokyo"
+        ]
+      },
+      {
+        "id": "kyoto",
+        "label": "Kyoto",
+        "cx": 480,
+        "cy": 620,
+        "matchTerms": [
+          "japan",
+          "kyoto",
+          "osaka"
+        ]
+      },
+      {
+        "id": "hokkaido",
+        "label": "Hokkaido",
+        "cx": 680,
+        "cy": 180,
+        "matchTerms": [
+          "japan",
+          "hokkaido"
+        ]
+      }
+    ]
+  },
+  "indonesia": {
+    "src": "/maps/indonesia.svg",
+    "viewBox": "0 0 1000 370",
+    "pins": [
+      {
+        "id": "bali",
+        "label": "Bali",
+        "cx": 620,
+        "cy": 250,
+        "matchTerms": [
+          "bali",
+          "indonesia",
+          "gili",
+          "lembongan"
+        ]
+      },
+      {
+        "id": "java",
+        "label": "Java",
+        "cx": 420,
+        "cy": 230,
+        "matchTerms": [
+          "indonesia",
+          "java",
+          "jakarta"
+        ]
+      },
+      {
+        "id": "lombok",
+        "label": "Lombok",
+        "cx": 700,
+        "cy": 255,
+        "matchTerms": [
+          "lombok",
+          "indonesia"
+        ]
+      }
+    ]
+  },
+  "spain": {
+    "src": "/maps/spain.svg",
+    "viewBox": "0 0 1000 765",
+    "pins": [
+      {
+        "id": "barcelona",
+        "label": "Barcelona",
+        "cx": 780,
+        "cy": 280,
+        "matchTerms": [
+          "spain",
+          "barcelona"
+        ]
+      },
+      {
+        "id": "madrid",
+        "label": "Madrid",
+        "cx": 411.21,
+        "cy": 340.84,
+        "matchTerms": [
+          "spain",
+          "madrid"
+        ]
+      },
+      {
+        "id": "seville",
+        "label": "Andalusia",
+        "cx": 320,
+        "cy": 560,
+        "matchTerms": [
+          "spain",
+          "seville",
+          "andalusia"
+        ]
+      },
+      {
+        "id": "mallorca",
+        "label": "Balearics",
+        "cx": 880,
+        "cy": 360,
+        "matchTerms": [
+          "spain",
+          "mallorca",
+          "ibiza"
+        ]
+      }
+    ]
+  },
+  "south-america": {
+    "src": "/maps/south-america.svg",
+    "viewBox": "835.3 273.32 145.67 223.57",
+    "pins": [
+      {
+        "id": "brazil",
+        "label": "Brazil",
+        "cx": 922.18,
+        "cy": 346.88,
+        "matchTerms": [
+          "brazil",
+          "rio",
+          "sao paulo"
+        ]
+      },
+      {
+        "id": "argentina",
+        "label": "Argentina",
+        "cx": 888.01,
+        "cy": 421.11,
+        "matchTerms": [
+          "argentina",
+          "buenos",
+          "patagonia"
+        ]
+      },
+      {
+        "id": "peru",
+        "label": "Peru",
+        "cx": 862.84,
+        "cy": 341.79,
+        "matchTerms": [
+          "peru",
+          "machu",
+          "cusco"
+        ]
+      }
+    ]
+  },
+  "georgia": {
+    "src": "/maps/georgia.svg",
+    "viewBox": "0 0 1000 508",
+    "pins": [
+      {
+        "id": "tbilisi",
+        "label": "Tbilisi",
+        "cx": 521.22,
+        "cy": 292.61,
+        "matchTerms": [
+          "georgia",
+          "tbilisi"
+        ]
+      },
+      {
+        "id": "kakheti",
+        "label": "Kakheti",
+        "cx": 615.0396,
+        "cy": 277.9795,
+        "matchTerms": [
+          "georgia",
+          "wine",
+          "kakheti"
+        ]
+      },
+      {
+        "id": "kazbegi",
+        "label": "Kazbegi",
+        "cx": 427.4004,
+        "cy": 160.93550000000002,
+        "matchTerms": [
+          "georgia",
+          "kazbegi",
+          "caucasus"
+        ]
+      }
+    ]
+  }
+}

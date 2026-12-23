@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="none">
+  <!-- Iberian Peninsula main outline -->
+  <path d="M72,118 C88,108 112,98 142,90 C172,82 205,78 240,78 C275,78 310,82 342,92 C372,102 398,118 418,138 C435,158 445,180 448,205 C450,232 445,258 435,282 C422,308 405,332 385,352 C365,372 342,388 315,400 C288,412 258,418 228,418 C198,416 168,408 142,395 C118,382 98,365 82,342 C68,320 58,295 52,268 C48,242 48,215 52,190 C56,168 62,148 72,132 C76,125 72,118 72,118 Z" fill="#EDE8E0" stroke="#DDD8CF" stroke-width="1.2"/>
+  <!-- Portugal border (line suggesting Portugal edge) -->
+  <path d="M108,118 C112,148 110,182 108,218 C106,255 108,292 115,325 C120,348 128,368 138,385" fill="none" stroke="#D5D0C8" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Balearic Islands - Mallorca -->
+  <path d="M492,218 C505,210 522,212 530,222 C538,232 535,245 525,252 C515,258 502,258 492,250 C484,242 484,228 492,218 Z" fill="#EDE8E0" stroke="#DDD8CF" stroke-width="1.2"/>
+  <!-- Menorca -->
+  <path d="M548,195 C558,190 568,192 572,200 C575,208 570,215 562,218 C552,218 545,212 545,205 C545,200 546,197 548,195 Z" fill="#EDE8E0" stroke="#DDD8CF" stroke-width="1.2"/>
+  <!-- Ibiza -->
+  <path d="M478,255 C486,250 496,252 498,260 C500,268 495,275 486,275 C478,274 474,266 475,258 C476,256 477,255 478,255 Z" fill="#EDE8E0" stroke="#DDD8CF" stroke-width="1.2"/>
+  <!-- Canary Islands hint -->
+  <path d="M48,420 C56,415 66,418 70,426 C72,434 66,440 58,440 C50,438 44,430 46,422 C47,420 48,420 48,420 Z" fill="#EDE8E0" stroke="#DDD8CF" stroke-width="1.2"/>
+  <path d="M80,415 C88,410 96,412 98,420 C100,428 94,432 86,432 C80,430 76,424 78,418 C79,416 80,415 80,415 Z" fill="#EDE8E0" stroke="#DDD8CF" stroke-width="1.2"/>
+</svg>

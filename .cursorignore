@@ -1,0 +1,15 @@
+# Keep large binaries / build output out of Cursor's index and agent context
+scripts/bin/
+scripts/video-bak/
+public/video/*.mp4
+public/countries/
+*.mp4
+*.mov
+.output/
+.wrangler/
+.tanstack/
+node_modules/
+package-lock.json
+bun.lock
+.env
+.env.*
