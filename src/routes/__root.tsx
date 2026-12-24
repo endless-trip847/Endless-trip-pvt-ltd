@@ -15,7 +15,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { Toaster } from "@/components/ui/sonner";
-import { travelAgencyJsonLd } from "@/lib/site";
+import { SITE, travelAgencyJsonLd } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -97,6 +97,7 @@ export const Route = createRootRouteWithContext<{
           "Insider-led luxury holidays to Europe and beyond. 20+ years curating Switzerland, Italy, France, Greece, Scandinavia and more from India.",
       },
       { name: "author", content: "Endless Trips Pvt. Ltd." },
+      { name: "google-site-verification", content: SITE.googleSiteVerification },
       {
         name: "keywords",
         content:

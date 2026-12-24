@@ -35,10 +35,16 @@ try {
   assert.equal(head.links[0]?.href, `${site.SITE.url}/about`);
 
   const jsonLd = site.travelAgencyJsonLd();
+  assert.equal(site.SITE.email, "md@endlesstrips.in");
+  assert.equal(site.SITE.address.startsWith("226,"), true);
+  assert.equal(site.SITE.streetAddress.startsWith("226,"), true);
+  assert.match(site.SITE.mapsHref, /226\+Olive\+Greens/);
+  assert.equal(site.SITE.googleSiteVerification, "HagOd-h76bYGgZfPuX0SllZ2PHlEcwu6Ia90KWggxN4");
   assert.equal(jsonLd.email, site.SITE.email);
   assert.equal(jsonLd.sameAs[0], site.SITE.whatsappHref);
   assert.equal(jsonLd.legalName, site.SITE.legalName);
   assert.equal(jsonLd.hasMap, site.SITE.mapsHref);
+  assert.equal(jsonLd.address.streetAddress, site.SITE.streetAddress);
 
   assert.equal(countryPage.getCountryPage("not-a-country"), undefined);
 
@@ -213,6 +219,9 @@ try {
 
   assert.equal(policies.getPolicy("privacy")?.path, "/privacy");
   assert.equal(policies.listPolicies().length, 3);
+  assert.match(policies.getPolicy("privacy")?.sections[0]?.body[0] ?? "", /226, Olive Greens/);
+  assert.match(policies.getPolicy("privacy")?.sections[0]?.body[0] ?? "", /md@endlesstrips\.in/);
+  assert.match(policies.getPolicy("cancellation")?.sections[3]?.body[0] ?? "", /md@endlesstrips\.in/);
 
   const cleanEvent = siteEvents.sanitizeSiteEvent({
     name: "search_performed",

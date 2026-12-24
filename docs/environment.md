@@ -11,7 +11,7 @@ The form still opens WhatsApp. Server delivery and bot checks use these keys whe
 | Variable | Who reads it | Purpose |
 | --- | --- | --- |
 | `RESEND_API_KEY` | `inquiry-mail.ts` | Sends the enquiry to the studio inbox |
-| `INQUIRY_TO_EMAIL` | `inquiry-mail.ts` | Optional. Defaults to `sales@endlesstrips.in` |
+| `INQUIRY_TO_EMAIL` | `inquiry-mail.ts` | Optional. Defaults to `md@endlesstrips.in` |
 | `INQUIRY_FROM_EMAIL` | `inquiry-mail.ts` | Optional verified Resend sender |
 | `TURNSTILE_SECRET_KEY` | `turnstile.ts` | Server-side Cloudflare Turnstile check |
 | `VITE_TURNSTILE_SITE_KEY` | `TurnstileField.tsx` | Browser Turnstile widget |

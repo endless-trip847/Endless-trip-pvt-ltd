@@ -4,6 +4,8 @@
  * Callers ask for a policy page. Titles, paths, and section copy stay here.
  */
 
+import { SITE } from "@/lib/site";
+
 export type PolicySection = {
   heading: string;
   body: string[];
@@ -30,7 +32,7 @@ const POLICIES: PolicyPage[] = [
       {
         heading: "Who we are",
         body: [
-          "Endless Trips Pvt. Ltd. is a travel studio at 227, Olive Greens, Gota, SG Highway, Ahmedabad, Gujarat, India. You can write to sales@endlesstrips.in or call +91 72850 64444.",
+          `Endless Trips Pvt. Ltd. is a travel studio at ${SITE.address}. You can write to ${SITE.email} or call ${SITE.phoneDisplay}.`,
         ],
       },
       {
@@ -58,7 +60,7 @@ const POLICIES: PolicyPage[] = [
       {
         heading: "How long we keep it",
         body: [
-          "We keep enquiry records for as long as needed to plan or service a trip, and to meet tax or legal duties. You may ask us to correct or delete your details by writing to sales@endlesstrips.in.",
+          `We keep enquiry records for as long as needed to plan or service a trip, and to meet tax or legal duties. You may ask us to correct or delete your details by writing to ${SITE.email}.`,
         ],
       },
     ],
@@ -129,7 +131,7 @@ const POLICIES: PolicyPage[] = [
       {
         heading: "How to cancel",
         body: [
-          "Write to sales@endlesstrips.in or WhatsApp +91 72850 64444 with the traveller names and travel dates. We confirm the cancellation in writing, including any refund timeline.",
+          `Write to ${SITE.email} or WhatsApp ${SITE.phoneDisplay} with the traveller names and travel dates. We confirm the cancellation in writing, including any refund timeline.`,
         ],
       },
     ],
