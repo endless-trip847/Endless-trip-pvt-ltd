@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import logoSrc from "@/assets/logo.webp";
+import { PhoneDisplay } from "@/components/site/PhoneDisplay";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { SITE } from "@/lib/site";
 
@@ -89,7 +90,7 @@ export function SiteFooter() {
             <li className="flex items-center gap-3">
               <Phone className="h-4 w-4 shrink-0 text-brass" />
               <a href={`tel:${SITE.phoneTel}`} className="hover:text-cream">
-                {SITE.phoneDisplay}
+                <PhoneDisplay />
               </a>
             </li>
             <li className="flex items-center gap-3">
@@ -112,8 +113,14 @@ export function SiteFooter() {
                 {SITE.address}
               </a>
             </li>
-            <li className="text-cream/60">{SITE.hours}</li>
-            <li className="text-cream/60">{SITE.legalName}</li>
+            <li className="flex items-center gap-3">
+              <Clock className="h-4 w-4 shrink-0 text-brass" />
+              <span>{SITE.hours}</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <Building2 className="h-4 w-4 shrink-0 text-brass" />
+              <span>{SITE.legalName}</span>
+            </li>
             <li className="flex items-center gap-3">
               <Instagram className="h-4 w-4 shrink-0 text-brass" />
               <a

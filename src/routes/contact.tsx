@@ -1,6 +1,8 @@
 import { createFileRoute, useSearch } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { z } from "zod";
 import { InquiryTrust } from "@/components/site/InquiryTrust";
+import { PhoneDisplay } from "@/components/site/PhoneDisplay";
 import { RecommendationAsk } from "@/components/site/RecommendationAsk";
 import { pageHead, SITE } from "@/lib/site";
 
@@ -44,7 +46,7 @@ function ContactPage() {
         <div className="grid gap-16 md:grid-cols-12">
           <aside className="md:col-span-5">
             <dl className="space-y-8 border-t border-border pt-8">
-              <Item k="Phone & WhatsApp" v={SITE.phoneDisplay} href={`tel:${SITE.phoneTel}`} />
+              <Item k="Phone & WhatsApp" v={<PhoneDisplay />} href={`tel:${SITE.phoneTel}`} />
               <Item k="Email" v={SITE.email} href={`mailto:${SITE.email}`} />
               <Item k="Studio" v={SITE.address} href={SITE.mapsHref} />
               <Item k="Instagram" v={SITE.instagramHandle} href={SITE.instagramHref} />
@@ -82,7 +84,7 @@ function ContactPage() {
   );
 }
 
-function Item({ k, v, href }: { k: string; v: string; href?: string }) {
+function Item({ k, v, href }: { k: string; v: ReactNode; href?: string }) {
   return (
     <div>
       <dt className="eyebrow">{k}</dt>

@@ -11,6 +11,7 @@ These components render the public site. They may keep interaction state. They s
 | `WhatsAppFloat.tsx` | Floating WhatsApp link from `SITE.whatsappHref` |
 | `AnalyticsConsent.tsx` | PostHog consent when `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` are set |
 | `WhatsAppIcon.tsx` | WhatsApp mark |
+| `PhoneDisplay.tsx` | Grouped studio phone from `SITE.phoneGroups` |
 | `SmoothScroll.tsx` | Lenis smooth scrolling |
 
 ## Home

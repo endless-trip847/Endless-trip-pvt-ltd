@@ -6,7 +6,7 @@ These modules hold site behaviour. Routes and components call them. They do not 
 
 Site identity and metadata.
 
-- `SITE` — name, phone, email, WhatsApp, Instagram, address, hours, maps link, canonical host
+- `SITE` — name, phone groups, email, WhatsApp, Instagram, address, hours, maps link, canonical host
 - `canonicalUrl(path)` — absolute URL for a path
 - `pageHead({ title, description, path, image?, type? })` — TanStack head object
 - `travelAgencyJsonLd()` — schema.org TravelAgency document

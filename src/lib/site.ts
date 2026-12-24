@@ -10,6 +10,7 @@ export const SITE = {
   name: "Endless Trips",
   legalName: "Endless Trips Pvt. Ltd.",
   url: "https://endlesstrips.in",
+  phoneGroups: ["+91", "72850", "64444"],
   phoneDisplay: "+91 72850 64444",
   phoneTel: "+917285064444",
   email: "md@endlesstrips.in",

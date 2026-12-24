@@ -35,6 +35,8 @@ try {
   assert.equal(head.links[0]?.href, `${site.SITE.url}/about`);
 
   const jsonLd = site.travelAgencyJsonLd();
+  assert.deepEqual([...site.SITE.phoneGroups], ["+91", "72850", "64444"]);
+  assert.equal(site.SITE.phoneDisplay, site.SITE.phoneGroups.join(" "));
   assert.equal(site.SITE.email, "md@endlesstrips.in");
   assert.equal(site.SITE.address.startsWith("226,"), true);
   assert.equal(site.SITE.streetAddress.startsWith("226,"), true);

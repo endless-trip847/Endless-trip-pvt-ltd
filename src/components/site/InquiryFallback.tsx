@@ -1,4 +1,5 @@
 import { Mail, Phone } from "lucide-react";
+import { PhoneDisplay } from "@/components/site/PhoneDisplay";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { track } from "@/lib/analytics";
 import { SITE } from "@/lib/site";
@@ -23,7 +24,7 @@ export function InquiryFallback({
           className="inline-flex min-h-12 items-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-medium text-cream transition hover:bg-teal-deep"
         >
           <WhatsAppIcon className="h-4 w-4" />
-          WhatsApp {SITE.phoneDisplay}
+          WhatsApp <PhoneDisplay />
         </a>
         <a
           href={`tel:${SITE.phoneTel}`}
